@@ -2,43 +2,66 @@
 
 [English](https://vito1820.github.io/bwm-observatory/) · [中文](https://vito1820.github.io/bwm-observatory/zh.html) · [Trading styles](https://vito1820.github.io/bwm-observatory/#behaviors) · [Live forecasts](https://vito1820.github.io/bwm-observatory/#live) · [Anonymous records](data/)
 
-**Who will reduce a position in the next hour?** The full Behavioral World Model scores individual positions in seven markets on Hyperliquid xyz. The live chart compares predictions to outcomes. Research exports retain historical frequency and a refit without learned account state as controls. A reduction includes a partial close, full close, reversal or liquidation.
+**Behavioral World Model** estimates how open positions change across seven Hyperliquid xyz markets. The dashboard averages individual probabilities to forecast group rates. It separates a 30-day historical replay, a live sample and an event study. The sample sizes and target populations differ.
 
-The replay examines 111 previously studied price moves. At each move we select the top fraction by predicted probability, rounding the number of positions up. This descriptive analysis pools repeated observations. The fraction of observed reductions captured by a group is recall. The reduction rate in that group is precision. Neither is a classification accuracy.
+## Market replay
+
+[Daily aggregates](market.json) cover 350,036 hourly position observations from September 18 through October 17, 2026 UTC. These are repeated observations of existing positions. The retrospective cohort was previously studied. No live observations are included.
+
+| Outcome within an hour | Observed | BWM | Daily error, BWM | Daily error, time-of-week baseline |
+|---|---:|---:|---:|---:|
+| Reduce | 1.39% | 1.55% | 0.233 | 0.378 |
+| Add | 0.64% | 0.63% | 0.101 | 0.140 |
+| Close | 1.09% | 1.16% | 0.175 | 0.376 |
+| Reopen | 0.21% | 0.22% | 0.053 | 0.064 |
+
+Each day records the position count `n`, observed counts `a`, sums of predicted probabilities `p` and baseline sums `c` in the order above. The headline rates pool all positions. Daily error is mean absolute error in percentage points with equal weight on each day. The time-of-week baseline uses only earlier training observations, grouped by market, local weekday and hour in New York. This is an exploratory comparison.
+
+A reduction includes partial closure, full closure, reversal or liquidation. Adding increases a position in its existing direction. Closing includes reversal. Reopening means closing and entering again within the window, including a direct reversal. Each outcome is counted at most once per observation and outcomes may overlap. The original BWM predicts reductions. Three experimental probability heads use its frozen representation for adding, exiting conditional on reduction and re-entering conditional on exit. Exit and re-entry probabilities are reported unconditionally. The dashboard does not extrapolate these estimates to first-time participants.
+
+## Hourly observations
 
 The live ledger samples up to two recent participants per contract per UTC hour. The one-hour output and an auxiliary two-minute output are evaluated separately. The schedule can be late or miss runs. The live sample and the historical event cohort differ. A zero is an observed negative outcome. Exclusions, unverifiable records and pending outcomes do not count toward probability scores.
 
-Each daily JSON file contains anonymous batch-local rows. The three probabilities in each vector refer to the full model, the frequency control and the matched refit in that order. The Brier loss for probability p and binary outcome y equals (p − y)². The separate volume experiment uses its own predictions and outcomes.
+Each daily JSON file contains anonymous batch-local rows. The three probabilities in the hour and short vectors refer to the full model, the frequency control and the matched refit in that order. The Brier loss for probability p and binary outcome y equals (p − y)². The separate volume experiment uses its own predictions and outcomes.
+
+New hourly records include `actions` (add, close, reopen). When a position can be verified at maturity, `hourResult.changes` holds the corresponding binary outcomes. Earlier forecasts retain their original fields. Live descriptive patterns use two-sided passive fills, bursts of fills or small infrequent trades. The signals may overlap and cannot verify identity. The hourly sampling process prioritizes recent active traders, so its rates can differ materially from the replay.
+
+The live curve follows positions with complete recent history, pooling markets relative to each snapshot. Each of the 37 points reports actions in the preceding hour, spaced five minutes apart. The dashed line leads to one next-hour estimate for the matched positions. The latest start in a batch labels the axis, and the input snapshot precedes that start by ten seconds. A curve is available with at least five eligible observations. The account view includes all issued rows. The 24-hour summary uses only settled outcomes by forecast start. Live minute trade counts use public market candles, independent of the hourly predictions.
 
 The initial December 16 records were transferred from the earlier hosted pilot. The public record excludes account lookups, position side, individual trade times and raw trading histories. Git commits show publication times. The private runner’s seal time records a completed local write before the forecast window began. Public commits can arrive later.
 
 Live data from [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint). Historical data derived from [Hydromancer Reservoir](https://docs.hydromancer.xyz/reservoir) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and transformed into aggregate research statistics. This is research on participant behavior. The outcome is a change in what an account holds.
 
 
-## Opening example
+## NVDA example
 
 [Market making](https://vito1820.github.io/bwm-observatory/#trend-maker) · [Systematic](https://vito1820.github.io/bwm-observatory/#trend-auto) · [Low turnover](https://vito1820.github.io/bwm-observatory/#trend-small) · [Aggregate data](loop.json)
 
-This is a separate historical illustration for NVDA on October 19, 2026. At 14:00 UTC, the frozen account model scored 280 distinct eligible holders. At 15:00, 277 of the original accounts still had scorable positions. For each forecast we used only prior trades, up to 2,000 fills per account across the seven markets in the preceding seven days. The oldest timestamp is dropped at the limit. Entry cost and funding were unavailable. A change in the forecast may reflect trades, the passage of time or a change in the eligible set. The price line is observed. Particle positions are illustrative.
+This is a separate historical illustration for NVDA on October 19, 2026. At 14:00 UTC, the frozen account model scored 280 distinct eligible holders. At 15:00, 277 of the original accounts still had scorable positions. For each forecast we used only prior trades, up to 2,000 fills per account across the seven markets in the preceding seven days. The oldest timestamp is dropped at the limit. Entry cost and funding were unavailable. A change in the forecast may reflect trades, the passage of time or a change in the eligible set.
 
 Group membership uses profiles from before October 1. The market-making and automation groups use the highest tenth on their respective scores among accounts with at least 100 historical fills. Low turnover uses 10–99 fills with scale and automation scores at or below the medians in that band. Groups can overlap. The total counts distinct accounts once. These trading patterns cannot establish a participant’s identity.
 
-Each row opens a chart. For the group as of forecast time, every five minutes we count how many of those accounts reduced at least once in the preceding hour. Each series has 49 observations from three hours before the forecast to one hour after it. Index 36 is the forecast time. The dashed segment joins that observation to one estimated endpoint. The 12 later observations only appear as outcomes. We sum individual probabilities for the expected count. At a 50% decision threshold the first hour has 49 hits, 8 false alarms and 13 misses. The second has 41 hits, 12 false alarms and 17 misses. Two hours of replay cannot establish prospective performance.
+The three style links open separate charts. For the group as of forecast time, every five minutes we count how many of those accounts reduced at least once in the preceding hour. Each series has 49 observations from three hours before the forecast to one hour after it. Index 36 is the forecast time. The dashed segment joins that observation to one estimated endpoint. The 12 later observations only appear as outcomes. We sum individual probabilities for the expected count. At a 50% decision threshold the first hour has 49 hits, 8 false alarms and 13 misses. The second has 41 hits, 12 false alarms and 17 misses. Two hours of replay cannot establish prospective performance.
 
-Live records do not carry the historical profiles. The live chart plots each batch at its last scheduled outcome time, with no line across missing hourly batches. The cohort can change each hour. Unknown outcomes are excluded.
+## Event study
 
-## Replay results and limitations
+This replay examines 111 previously studied price moves. Selection by predicted probability rounds each group size up. The fraction of observed reductions captured by a selected group is recall. The fraction of selected positions that reduced is precision.
 
 On 127,574 position observations from 11,899 unique accounts, the top 10% per event contained 2,706 of 4,885 actual reductions. With rounding, 12,809 observations were selected. The selected group had a 21.13% reduction rate versus 3.83% overall. A position counts once per event even if it was reduced multiple times.
 
 | Forecast | Individual Brier loss ↓ | Error in group rate, percentage points ↓ |
 |---|---:|---:|
 | BWM | 0.030620 | 1.346 |
-| LightGBM | 0.032360 | 1.267 |
+| Training rate | 0.037258 | 2.287 |
+| Rate by market | 0.037314 | 2.370 |
+| Logistic regression | 0.032852 | 1.502 |
+| Default boosted trees | 0.033884 | 1.289 |
+| Tuned boosted trees | 0.032360 | 1.267 |
 | Refit without learned state | 0.032381 | 1.320 |
 | Historical frequency | 0.033784 | 1.759 |
 
-BWM reduced individual error by 5.38% versus LightGBM. LightGBM had a lower point estimate for group error. The paired day-bootstrap 95% interval for that difference included zero. LightGBM was evaluated only on historical data. These results use a retrospectively screened cohort. Each group-rate error is an average across events. Each individual score averages account observations.
+Both tree controls use LightGBM. The default control uses 100 rounds. BWM reduced individual Brier loss by 5.38% against the tuned tree. The tuned tree had a lower point estimate for group error. The paired day-bootstrap 95% interval for that difference included zero. LightGBM was evaluated only on historical data. These results use a retrospectively screened cohort. Each group-rate error is an average across events. Each individual score averages account observations.
 
 The speed statistic measures scoring with previously encoded states on Apple M5, using PyTorch with three CPU threads. After a warm-up, five passes over 127,574 observations yielded 444,850, 576,008, 771,903, 218,014 and 390,237 scores per second. Ingestion, history encoding, prediction storage and settlement are excluded. The deployed sample size is reported separately.
 
