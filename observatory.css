@@ -1,0 +1,303 @@
+/* Observation screen. The hourly prediction and the live trade feed run on separate clocks. */
+#sky {
+  --diam:min(42vw,64svh);
+  --cy:46.6%;
+  --cx:72.5%;
+  --rule:#ffffff29;
+  --dim:#b9bbb4;
+  background:radial-gradient(ellipse at 78% 45%,#1a180d80,transparent 58%),#0b0c0d;
+}
+#sky:before {background:none}
+#sky #live {width:39.8vw;top:49.5%;font-variant-numeric:tabular-nums}
+#sky #live .modelname {
+  color:var(--sun); font-size:clamp(11px,.93vw,16px);font-weight:500;
+  letter-spacing:.13em;margin-bottom:clamp(12px,2.1svh,32px);
+}
+#sky #live .modelname:lang(zh-CN) {font-size:clamp(14px,1.1vw,20px)}
+#sky #live #sky-title {
+  margin:0;display:flex;align-items:center;gap:1.35vw;line-height:1;letter-spacing:normal;
+  font-size:inherit;font-weight:400;text-align:left;white-space:nowrap
+}
+#sky #live #bigValue {
+  display:flex;align-items:baseline;font-size:clamp(62px,min(8.25vw,13.7svh),168px);
+  font-weight:500;letter-spacing:-.077em;line-height:.97;
+  color:var(--sun);margin-left:-.045em;font-variant-numeric:proportional-nums
+}
+#sky #bigValue small {font-size:.54em;color:inherit;margin-left:.08em;letter-spacing:-.06em;line-height:1}
+#sky #live #predictionLabel {
+  color:var(--cream);font-size:clamp(15px,1.57vw,36px);
+  line-height:1.26;font-weight:440;letter-spacing:-.023em
+}
+#sky #live #predictionLabel:lang(zh-CN) {letter-spacing:.01em;font-weight:500;line-height:1.4}
+#sky #latestValues {
+  display:flex;justify-content:space-between;gap:clamp(4px,.55vw,12px);
+  margin:clamp(15px,2.6svh,32px) 0 0
+}
+#sky #latestValues button {
+  flex:1;display:flex;align-items:center;justify-content:center;gap:.5em;
+  padding:0 .32em;min-width:0;height:clamp(38px,4.9svh,56px);
+  border-radius:100px;border:1px solid #ffffff3d;
+  font:500 clamp(13px,1.07vw,21px)/1 var(--font);color:#ededeb;
+  transition:color .18s,background-color .18s,border-color .18s
+}
+#sky #latestValues svg {height:1.15em;width:1.15em}
+#sky #latestValues button:disabled {opacity:.48}
+#sky #latestValues button:hover:not(:disabled){background:#ffffff12;border-color:#fff9}
+#sky #latestValues button[aria-pressed=true]:not(:disabled) {border-color:var(--sun);background:var(--sun);color:#0b0c0d;font-weight:600}
+#sky #scopeLine,#historyBlock :is(.history-heading,#shortcuts) {display:flex;align-items:center;justify-content:space-between}
+#sky #scopeLine {margin-top:8px;font:400 clamp(12px,1vw,18px)/1.3 var(--font)}
+#sky #liveMeta {margin:0;font:inherit;display:flex;align-items:center;gap:9px;color:var(--dim)}
+#sky #liveMeta:is([data-state=active],[data-state=error]):before {
+  content:'';background:var(--sun);box-shadow:0 0 10px #ffdb323f;display:block;width:6px;height:6px;border-radius:50%
+}
+#sky #liveMeta[data-state=error]:before {background:#ff8568}
+#sky #accountBtn,#sky #shortcuts :is(button,a) {
+  padding:9px 0;background:transparent;color:var(--cream);border-radius:0;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5em;font:inherit
+}
+#sky #accountBtn:hover,#sky #shortcuts :is(button,a):hover {color:var(--sun)}
+#historyBlock {
+  border-top:1px solid var(--rule);
+  margin-top:clamp(12px,2.2svh,30px);padding-top:clamp(18px,2.8svh,38px)
+}
+#sky #historyBlock h2 {font-size:clamp(18px,1.56vw,30px);line-height:1.2;margin:0;letter-spacing:-.028em;color:#f9f9f5;font-weight:500}
+#sky #historyBlock h2:lang(zh-CN){letter-spacing:0;font-weight:530}
+#historyCount {color:var(--dim);font:400 clamp(11px,.96vw,18px)/1.3 var(--font)}
+#sky #live #recent {
+  font:400 clamp(12px,.95vw,20px)/1.2 var(--font);
+  color:var(--dim);border:none;display:flex;align-items:center;gap:clamp(24px,2.4vw,56px);
+  margin:clamp(10px,1.7svh,24px) 0 .4em;padding:0
+}
+#sky #recent span {display:inline-flex;align-items:center;gap:.6em}
+#sky #recent i {width:1.4em;height:2px;background:#f6f6ef}
+#sky #recent b {font-size:1.36em;font-weight:500;letter-spacing:-.025em;margin:0;color:#f6f6ef}
+#sky #recent span:first-child b {color:var(--sun)}
+#sky #recent span:first-child i {background:var(--sun)}
+#hourChart {position:relative;height:clamp(104px,16svh,210px);margin:10px 0 0}
+#hourChart>a {color:var(--sun);font-size:14px;display:inline-flex;padding:16px 0}
+#hourChart svg {display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+#hourChart text {font:400 clamp(10px,.82vw,14px) var(--mono);fill:#b0b2ab}
+#hourChart .gridline {stroke:#ffffff24;stroke-width:1;stroke-dasharray:3 5}
+#hourChart :is(.observed,.expected) {stroke-width:2;stroke-linecap:round;fill:none}
+#hourChart .observed {stroke:var(--cream)}
+#hourChart .expected {stroke:var(--sun)}
+#hourChart .pendingStroke {stroke-dasharray:4 6}
+#hourChart .outcomeDot {fill:var(--cream)}
+#hourChart .forecastDot {fill:var(--sun)}
+#hourChart .pendingGlow {fill:#ffdb3229}
+#hourChart .pendingDot {stroke:var(--sun);stroke-width:2;fill:#10110f}
+#hourChart button {position:absolute;inset:0 auto 0 0;cursor:crosshair;background:none;padding:0;outline:none;border:0}
+#hourChart button:after {
+  content:'';position:absolute;left:var(--at);top:1px;bottom:21px;border-left:1px dashed #ffffffe0;
+  opacity:0;transition:opacity .13s
+}
+#hourChart button:is(:hover,:focus-visible):after {opacity:.74}
+#sky #hourChart button:focus-visible {outline:1px dotted #fff8;outline-offset:2px}
+#sky #live #shortcuts {margin-top:clamp(6px,1.4svh,22px);font:500 clamp(13px,1vw,20px)/1.4 var(--font)}
+#sky #shortcuts a {color:var(--sun)}
+#sky #shortcuts a:hover {text-decoration:underline;text-underline-offset:5px}
+#sky #shortcuts button[hidden]{display:none}
+#sky #beacons button {gap:1em;font-size:clamp(12px,1vw,19px);letter-spacing:0}
+#sky #beacons .tag {padding:.52em .45em;border-radius:5px}
+#sky #beacons .tag:before {inset:-13px -16px;background:radial-gradient(ellipse,#050605fc,#050605ad 41%,transparent 74%)}
+#sky #beacons .tag span {color:#ffdf54}
+#sky #beacons button:is(:focus-visible,:hover) .tag span {color:#111}
+#sky #beacons .pin {width:9px;height:9px;margin:0 1px 0 2px;box-shadow:0 0 8px #ffd937}
+#sky #beacons .leftward .pin {margin:0 2px 0 1px}
+#sky #mapKey {top:105%;width:max-content;max-width:100%;font-size:clamp(11px,.9vw,16px)}
+#sky #mapKey #metric {color:#deded6}
+#sky #mapKey button:not(#metric){font-size:20px;color:var(--sun)}
+#sky .sky-foot {border-color:var(--rule)}
+#sky.dive #mapKey {top:87%}
+#sky.dive #metric {max-width:68vw}
+#sky #ticks b {color:#fff}
+#sky #ticks button:hover,#sky #ticks button:hover b{color:var(--sun)}
+#detail:has(.hourDetails) {background:#171816;color:var(--cream);width:min(490px,92vw);border:1px solid #ffffff26;padding:26px;box-shadow:0 20px 90px #0008}
+#detail:has(.hourDetails)::backdrop{background:#03040396;backdrop-filter:blur(6px)}
+#detail:has(.hourDetails) :is(#modalTitle,#close){color:var(--cream)}
+#detail:has(.hourDetails) #modalTitle {font:500 clamp(20px,2vw,25px)/1.2 var(--font);letter-spacing:-.03em}
+.hourDetails p,.hourDetails small {font:400 13px/1.45 var(--font);color:var(--dim,#bdbeb6);margin:8px 0 16px}
+.hourDetails strong {font:500 clamp(21px,2.1vw,30px)/1.3 var(--font)}
+.hourDetails strong small:first-child {color:var(--sun)}
+.checkrow {display:grid;grid-template-columns:1.2fr 1fr 1fr;text-align:right;padding:9px 0;border-top:1px solid #fff2;font-size:14px;font-variant-numeric:tabular-nums}
+.checkrow span:first-child {text-align:left}
+.checkrow span:nth-child(2) {color:var(--sun)}
+.headerRow {color:#b9bbb4;font-size:13px}
+@media (min-width:761px) and (max-height:780px) {
+  #sky #latestValues {margin-top:14px}
+  #sky #live .modelname {margin-bottom:10px}
+  #historyBlock {margin-top:10px;padding-top:15px}
+  #sky #hourChart {height:clamp(95px,14svh,120px)}
+  #sky #live #shortcuts {margin-top:5px}
+}
+@media (min-width:761px) and (max-width:1050px) {
+  :root {--rim:3.6vw}
+  #sky #live {width:44vw}
+  #sky {--cx:73.6%;--diam:40vw}
+  #sky #sky-title #bigValue {font-size:7.8vw}
+  #sky #live #predictionLabel {font-size:1.85vw}
+  #sky #beacons button {font-size:11.5px;gap:.68em}
+  #sky #latestValues button {gap:.25em}
+}
+@media (max-width:760px) {
+  #sky:not(.dive) {
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    min-height:100svh;height:auto;padding-top:76px;--diam:min(75vw,clamp(235px,33svh,376px))
+  }
+  #sky:not(.dive) #live {display:contents}
+  #sky:not(.dive) :is(.summaryHero,#historyBlock) {position:relative;z-index:1;width:min(calc(100% - 2 * var(--rim)),510px)}
+  #sky:not(.dive) .summaryHero {order:1}
+  #sky:not(.dive) #globe {order:2;inset:auto;position:relative;transform:none;margin:15px auto 34px}
+  #sky:not(.dive) #historyBlock {order:3;margin:8px auto 0;padding:17px 0 6px}
+  #sky:not(.dive) .sky-foot {order:4;inset:auto;position:relative;width:calc(100% - 2 * var(--rim));margin-top:8px;height:auto;padding:8px 0 13px}
+  #sky #live .modelname {display:flex;margin-bottom:10px;font-size:11px}
+  #sky #live .modelname:lang(zh-CN){font-size:13px}
+  #sky #live #sky-title {gap:4vw}
+  #sky #live #bigValue {font-size:clamp(56px,16.5vw,88px)}
+  #sky #live #predictionLabel {font-size:clamp(14px,3.95vw,21px)}
+  #sky #latestValues {margin-top:15px}
+  #sky #latestValues button {gap:.24em;font-size:clamp(12px,3.25vw,15px);height:39px}
+  #sky #live #scopeLine {font-size:clamp(11px,3.22vw,14px);margin-top:5px}
+  #sky #live #shortcuts {margin-top:6px}
+  #sky #beacons button {font-size:clamp(10px,2.65vw,13px);gap:5px;height:38px}
+  #sky #beacons .tag {gap:.36em;padding:6px 3px}
+  #sky #beacons .pin {scale:.76}
+  #sky #mapKey {top:100%;font-size:10px}
+  #sky.dive {height:max(100svh,540px)}
+  #sky.dive #mapKey {top:105%}
+  #sky #hourChart {height:clamp(106px,15svh,154px)}
+  #sky #live #recent {font-size:13px}
+  #sky #live #historyCount {font-size:12px}
+  #sky #ticks button {min-height:42px}
+  #sky .sky-foot :is(#dive,#freeze){width:34px;height:34px}
+  #detail:has(.hourDetails) {padding:20px}
+}
+@media (max-width:370px) {
+  #sky #latestValues button svg {display:none}
+  #sky #live #bigValue {font-size:15.5vw}
+  #sky #live #predictionLabel {font-size:3.85vw}
+  #sky #live #historyCount {font-size:10.8px}
+}
+/* Typography and controls shared by the hourly overview and its audit log. */
+#sky #live #bigValue {letter-spacing:-.061em}
+#sky #live #bigValue.wide {font-size:min(6.5vw,11svh)}
+#sky #recent .gap {font-size:.96em;color:#babbaf;margin-left:auto;white-space:nowrap}
+#sky #hourChart button {cursor:pointer}
+#sky #live #recent {justify-content:flex-start;gap:clamp(15px,2vw,36px)}
+#sky #mapKey {top:106%}
+#sky.dive #mapKey {top:87%}
+#sky #live #predictionLabel:lang(zh-CN) {font-size:clamp(17px,1.8vw,38px)}
+#sky .sky-foot #ticks button {font-variant-numeric:tabular-nums}
+body.front header .toolbar #menuSwitch {order:5!important}
+body.front header #backHome {display:none}
+body.front header .toolbar {gap:22px}
+body.front[data-view=ledger] {
+  color-scheme:dark;--ink:#f7f7ef;--muted:#b7b9b0;--pale:#1c1d1b;--blue:var(--sun);
+  --line:#ffffff25;color:var(--ink);background:#101112;font-family:var(--font);
+}
+body.front[data-view=ledger] #ledger {padding-top:0}
+#ledger .headline {align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:clamp(22px,4vh,50px) 0}
+#ledger .headline h2 {font:480 clamp(30px,3.4vw,62px)/1.15 var(--font);letter-spacing:-.048em}
+#ledger .headline p {font-size:14px}
+#ledger #tag {display:none}
+#ledger .choices {display:flex;gap:8px}
+#ledger .band {margin:clamp(20px,3vh,30px) 0 16px}
+#ledger .band h2 {font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
+#ledger :is(select,input,.tool) {color:var(--cream);background-color:#191a18;border-color:#ffffff40;font-weight:400;border-radius:8px;cursor:pointer}
+#ledger select {background-image:linear-gradient(45deg,transparent 49%,#ddddd6 50%,#ddddd6 66%,transparent 67%),linear-gradient(135deg,transparent 49%,#ddddd6 50%,#ddddd6 66%,transparent 67%)}
+#ledger :is(select,input,.tool):not(:disabled):hover {border-color:var(--sun)}
+#ledger :disabled {cursor:default;opacity:.54}
+#ledger #csv {color:#151611;background:var(--sun);border:1px solid var(--sun);font-weight:560}
+#ledger #csv:hover {background:#ffe372}
+#ledger th {background:#1d1e1b;color:#c9cbc3}
+#ledger :is(td,th,.tbl tr) {border-color:var(--line);font-variant-numeric:tabular-nums}
+#ledger .tbl tr:hover {background:#ffffff09}
+#ledger #rows .focus {font-weight:500;color:var(--sun)}
+#ledger .pill {background:#ffdf4615;color:#ffe473}
+#ledger .pill.pending {background:#ffffff0a;color:#d0d1cd}
+#ledger .pill.warn {background:#ffb9800d;color:#efb893}
+#ledger .warning {color:#ffc59c}
+body[data-view=ledger] #detail {color:var(--cream);background:#181917;border:1px solid var(--line)}
+body[data-view=ledger] #detail p {color:var(--muted)}
+body[data-view=ledger] #detail .pair {border-color:var(--line)}
+body[data-view=ledger] :focus-visible {outline:2px solid var(--sun);outline-offset:-2px}
+#work .indexline {font:500 12px/1.4 var(--mono);letter-spacing:.06em}
+#work p,.studylinks,.studylinks:last-of-type,#work #rules {color:#3f423a}
+#work .studylinks a:hover {color:#11120e}
+#work #rules {font:inherit}
+@media(max-width:1050px){
+  #sky #latestValues button {height:40px}
+  #sky #live #recent {gap:16px}
+  #sky #live #recent .gap {font-size:11px}
+}
+@media(max-width:760px){
+  body.front header .toolbar {gap:15px}
+  #sky #live .modelname {justify-content:start}
+  #sky #live .modelname:before {display:block;background:var(--sun);width:22px}
+  #sky #live #bigValue.wide {font-size:13.4vw}
+  #sky #live #predictionLabel:lang(zh-CN) {font-size:clamp(16px,4.65vw,24px)}
+  #sky #live #recent {gap:16px}
+  #sky #mapKey {top:103%}
+  #sky.dive #mapKey {top:105%}
+  #sky:not(.dive) #globe {margin-bottom:45px}
+  #ledger .headline p {margin-top:6px}
+  #ledger .band {margin:18px 0 12px}
+  #ledger .choices {width:100%}
+  #ledger .choices select {flex:1}
+  #ledger #count {line-height:1.7}
+  #ledger .filters {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #ledger .filters :is(select,input) {width:100%;max-width:none;min-width:0}
+}
+@media(max-width:370px){
+  #sky #live #recent .gap {font-size:10px}
+  #sky #live #recent span {gap:4px}
+  #sky #live #recent {font-size:12px;gap:10px}
+  #sky #live #recent i {width:10px}
+}
+/* Retrospective evidence stays separate from new, hourly observations. */
+body.front[data-view=work] {background:#f7f7f2}
+body.front[data-view=work] #work {display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;padding:clamp(48px,9svh,140px) 0}
+#work .indexline {color:#615539;letter-spacing:.1em}
+#work .intro h2 {font:460 clamp(42px,5.25vw,94px)/.98 var(--font);letter-spacing:-.055em;margin:24px 0}
+#work .intro p {font-size:clamp(16px,1.36vw,23px);margin:0 0 20px;text-wrap:pretty}
+#work #rules,#work #replayEvidence>a {color:#171714;font-size:14px;font-weight:500;line-height:1.8;text-decoration:underline;text-decoration-color:#e2bd23;text-underline-offset:6px}
+#work #rules:hover,#work #replayEvidence>a:hover {text-decoration-color:currentColor}
+#replayEvidence h3 {font:500 clamp(24px,2.22vw,39px)/1.15 var(--font);letter-spacing:-.035em;margin:14px 0 8px}
+#replayEvidence #observationCount {font-size:14px;margin:0 0 20px}
+#replayEvidence small {display:block;line-height:1.5;margin:12px 0 16px}
+#replayEvidence .errorRow {display:grid;grid-template-columns:1fr .75fr 1.4fr;gap:10px;text-align:right;align-items:center;font-variant-numeric:tabular-nums;color:#383a33;border-bottom:1px solid #14161025;font-size:16px;padding:12px 0}
+#replayEvidence .errorRow span:first-child {text-align:left}
+#replayEvidence .errorRow:first-child {font-size:13px;color:#575950}
+#replayEvidence .errorRow b {color:#171714;font-weight:600}
+#replayEvidence a.errorRow:is(:hover,:focus-visible) {background:#ffdb324a;text-decoration:none}
+#research>summary {border-top:1px solid #14161025}
+[data-view=work] #research .studylinks {margin:12px 0 24px}
+[data-view=work] #research .studylinks a,body.front[data-view=work] .end a {color:#45463d;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+  body.front[data-view=work] #work {gap:4.5vw}
+  #replayEvidence .errorRow {font-size:14px}
+}
+@media(max-width:760px){
+  body.front[data-view=work] #work {grid-template-columns:1fr;gap:44px;padding:35px 0 40px}
+  #work .intro h2 {margin:16px 0}
+}
+#hourChart .unverifiedDot {fill:#10110f;stroke:#acada6;stroke-width:1.6}
+#hourChart .missingSlash {stroke:#acada6;stroke-width:1.4}
+:is(#work,#ledger,#replay,#lab,#trace) {scroll-margin-top:120px}
+@media(max-width:770px){
+  #ledger .tbl tr {grid-template-columns:.74fr 1fr 1.32fr;align-items:center}
+  #ledger .tbl td:nth-child(n+5):last-child {grid-column:span 1}
+  #ledger .tbl td:nth-child(4){text-align:center}
+  #ledger .tbl .pill{display:inline-block;white-space:normal;font-size:12px;text-align:right}
+}
+@media(max-width:420px){
+ #sky #live #historyCount {font-size:11px}
+ #sky #historyBlock h2 {font-size:17px}
+ #sky #live #scopeLine{gap:6px}
+ #sky #liveMeta {gap:5px}
+}
+@media(max-width:355px){
+ #sky #live #historyCount {font-size:10px}
+ #sky #historyBlock h2 {font-size:15.5px}
+ #sky #live #scopeLine {font-size:10px}
+}

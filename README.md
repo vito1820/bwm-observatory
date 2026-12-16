@@ -4,9 +4,17 @@
 
 **Behavioral World Model** estimates how open positions change across seven Hyperliquid xyz markets. The dashboard averages individual probabilities to forecast group rates. It separates a 30-day historical replay, a live sample and an event study. The sample sizes and target populations differ.
 
-## [Scenario lab](https://vito1820.github.io/bwm-observatory/#lab)
+## [Hourly forecasts](https://vito1820.github.io/bwm-observatory/#home)
 
 The interactive globe shows hourly probabilities averaged over up to two sampled positions per market. Select a market to inspect the sample. Light pulses follow changes in public one-minute trade counts. Particles and connecting lines are illustrative. They do not map individual accounts or counterparties. The site reads published forecasts and calculates scenarios locally in the browser.
+
+The headline is the mean probability across the latest positions sampled for the selected action. The yellow line shows forecasts and the white line shows outcomes for the same verified positions in each batch. Open points await outcomes. A slashed point marks a batch with no verifiable outcomes. An absent batch breaks the line. Times label the last forecast start in each hourly batch, in UTC.
+
+The 24-hour comparison pools verified position observations across batches. It weights each observation equally. The coverage count compares verified observations to those that have reached the end of the hour. The gap subtracts the displayed actual share from the displayed forecast in percentage points. This measures the gap between the two group rates. Assess individual forecasts with Brier loss. Select a point to inspect its sample, or use the arrow keys and Enter.
+
+The [forecast log](https://vito1820.github.io/bwm-observatory/#ledger) follows the selected action. The default reduction export keeps its original verification schema. Additional one-hour exports include the selected action, its probability, its binary outcome when available and its Brier loss. These actions can overlap. The two-minute log covers reductions only.
+
+## [Scenario lab](https://vito1820.github.io/bwm-observatory/#lab)
 
 * [Crowd risk](https://vito1820.github.io/bwm-observatory/#crowd) computes the probability that at least a chosen number of positions shrink within an hour. It combines the latest sample’s individual probabilities using a Poisson-binomial distribution. Independence is an illustrative assumption. Correlated exits can change the tail substantially. With no recent batch, the lab opens on a historical event.
 * [Hedge rehearsal](https://vito1820.github.io/bwm-observatory/#hedge) starts with 100 units of equal-weight long exposure and applies a common fractional cut to predicted and observed participation in a historical event. The net gap is replay exposure minus the hypothetical hedge. It excludes additions, prices, heterogeneous position sizes and costs.
@@ -44,7 +52,7 @@ Each daily JSON file contains anonymous batch-local rows. The three probabilitie
 
 New hourly records include `actions` (add, close, reopen). When a position can be verified at maturity, `hourResult.changes` holds the corresponding binary outcomes. Earlier forecasts retain their original fields. Live descriptive patterns use two-sided passive fills, bursts of fills or small infrequent trades. The signals may overlap and cannot verify identity. The hourly sampling process prioritizes recent active traders, so its rates can differ materially from the replay.
 
-The four latest estimates average all positions scored for each action. The live curve separately follows positions with complete recent history, pooling markets relative to each snapshot. Each of the 37 points reports actions in the preceding hour, spaced five minutes apart. The dashed line leads to one next-hour estimate for the matched positions. The latest start in a batch labels the axis, and the input snapshot precedes that start by ten seconds. A curve is available with at least five eligible observations. The account view includes all issued rows. The 24-hour summary uses only settled outcomes by forecast start. Live minute trade counts use public market candles, independent of the hourly predictions.
+Position history uses the smaller group of positions with complete recent history, pooling markets relative to each snapshot. Each of the 37 points reports actions in the preceding hour, spaced five minutes apart. The dashed line leads to one next-hour estimate for the matched positions. The latest start in a batch labels the axis, and the input snapshot precedes that start by ten seconds. A curve is available with at least five eligible observations. The account view includes all issued rows. The 24-hour summary uses only settled outcomes by forecast start. Live minute trade counts use public market candles, independent of the hourly predictions.
 
 The initial December 16 records were transferred from the earlier hosted pilot. The public record excludes account lookups, position side, individual trade times and raw trading histories. Git commits show publication times. The private runner’s seal time records a completed local write before the forecast window began. Public commits can arrive later.
 
