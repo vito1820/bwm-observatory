@@ -2259,6 +2259,350 @@
      "skip": "book"
     }
    ]
+  },
+  {
+   "model": "HL-compact-v1",
+   "slot": 1797402600000,
+   "sealed": 1797402883731,
+   "source": "cloud",
+   "firstStart": 1797402900000,
+   "start": 1797402900000,
+   "end": 1797403800000,
+   "collected": 1797402883726,
+   "lead": 0,
+   "rows": [
+    {
+     "sym": "AAPL",
+     "bookTime": 1797402882940,
+     "depth": 58950.17,
+     "seen": 13,
+     "previous": 5496.38,
+     "volume": 11460.74,
+     "p": 0.7092268,
+     "market": 11316.65,
+     "pMarket": 0.7016278
+    },
+    {
+     "sym": "MSFT",
+     "skip": "history",
+     "bookTime": 1797402882940,
+     "depth": 17088.15,
+     "availableBars": 59
+    },
+    {
+     "sym": "NVDA",
+     "bookTime": 1797402882940,
+     "depth": 722424.2,
+     "seen": 8,
+     "previous": 1115268.69,
+     "volume": 1258761.45,
+     "p": 0.3668312,
+     "market": 1261022.84,
+     "pMarket": 0.3570421
+    },
+    {
+     "sym": "AMZN",
+     "bookTime": 1797402882940,
+     "depth": 43569.6,
+     "seen": 7,
+     "previous": 48518.42,
+     "volume": 43175.49,
+     "p": 0.4298209,
+     "market": 43422.01,
+     "pMarket": 0.4259325
+    },
+    {
+     "sym": "GOOGL",
+     "bookTime": 1797402882940,
+     "depth": 100460.42,
+     "seen": 8,
+     "previous": 228052.28,
+     "volume": 210504.32,
+     "p": 0.4980587,
+     "market": 208199.89,
+     "pMarket": 0.5170913
+    },
+    {
+     "sym": "META",
+     "bookTime": 1797402882940,
+     "depth": 17479.11,
+     "seen": 10,
+     "previous": 4050.04,
+     "volume": 25581.42,
+     "p": 0.8717814,
+     "market": 25114.61,
+     "pMarket": 0.855516
+    },
+    {
+     "sym": "TSLA",
+     "bookTime": 1797402882940,
+     "depth": 46541.92,
+     "seen": 7,
+     "previous": 890269.7,
+     "volume": 199534.01,
+     "p": 0.0997314,
+     "market": 202546.86,
+     "pMarket": 0.0999972
+    }
+   ]
+  },
+  {
+   "model": "HL-compact-v1",
+   "slot": 1797402600000,
+   "sealed": 1797402883731,
+   "source": "cloud",
+   "firstStart": 1797402900000,
+   "start": 1797403800000,
+   "end": 1797404700000,
+   "collected": 1797402883726,
+   "lead": 15,
+   "rows": [
+    {
+     "sym": "AAPL",
+     "bookTime": 1797402882940,
+     "depth": 58950.17,
+     "seen": 13,
+     "previous": 5496.38,
+     "volume": 14831.71,
+     "p": 0.776579,
+     "market": 13369.1,
+     "pMarket": 0.7838557
+    },
+    {
+     "sym": "MSFT",
+     "skip": "history",
+     "bookTime": 1797402882940,
+     "depth": 17088.15,
+     "availableBars": 59
+    },
+    {
+     "sym": "NVDA",
+     "bookTime": 1797402882940,
+     "depth": 722424.2,
+     "seen": 8,
+     "previous": 1115268.69,
+     "volume": 969465.45,
+     "p": 0.3277718,
+     "market": 945809.63,
+     "pMarket": 0.3062378
+    },
+    {
+     "sym": "AMZN",
+     "bookTime": 1797402882940,
+     "depth": 43569.6,
+     "seen": 7,
+     "previous": 48518.42,
+     "volume": 41964.5,
+     "p": 0.4495749,
+     "market": 40004,
+     "pMarket": 0.4615264
+    },
+    {
+     "sym": "GOOGL",
+     "bookTime": 1797402882940,
+     "depth": 100460.42,
+     "seen": 8,
+     "previous": 228052.28,
+     "volume": 221104.26,
+     "p": 0.503665,
+     "market": 203815.87,
+     "pMarket": 0.4900627
+    },
+    {
+     "sym": "META",
+     "bookTime": 1797402882940,
+     "depth": 17479.11,
+     "seen": 10,
+     "previous": 4050.04,
+     "volume": 46226.98,
+     "p": 0.8776989,
+     "market": 39164.66,
+     "pMarket": 0.8814291
+    },
+    {
+     "sym": "TSLA",
+     "bookTime": 1797402882940,
+     "depth": 46541.92,
+     "seen": 7,
+     "previous": 890269.7,
+     "volume": 190648.8,
+     "p": 0.0919502,
+     "market": 191402.53,
+     "pMarket": 0.0768811
+    }
+   ]
+  },
+  {
+   "model": "HL-compact-v1",
+   "slot": 1797402600000,
+   "sealed": 1797402883731,
+   "source": "cloud",
+   "firstStart": 1797402900000,
+   "start": 1797404700000,
+   "end": 1797405600000,
+   "collected": 1797402883726,
+   "lead": 30,
+   "rows": [
+    {
+     "sym": "AAPL",
+     "bookTime": 1797402882940,
+     "depth": 58950.17,
+     "seen": 13,
+     "previous": 5496.38,
+     "volume": 17079.49,
+     "p": 0.804816,
+     "market": 15555.71,
+     "pMarket": 0.7798903
+    },
+    {
+     "sym": "MSFT",
+     "skip": "history",
+     "bookTime": 1797402882940,
+     "depth": 17088.15,
+     "availableBars": 59
+    },
+    {
+     "sym": "NVDA",
+     "bookTime": 1797402882940,
+     "depth": 722424.2,
+     "seen": 8,
+     "previous": 1115268.69,
+     "volume": 854832.21,
+     "p": 0.233668,
+     "market": 820454.76,
+     "pMarket": 0.2521921
+    },
+    {
+     "sym": "AMZN",
+     "bookTime": 1797402882940,
+     "depth": 43569.6,
+     "seen": 7,
+     "previous": 48518.42,
+     "volume": 41413.66,
+     "p": 0.4808955,
+     "market": 42723.57,
+     "pMarket": 0.4829699
+    },
+    {
+     "sym": "GOOGL",
+     "bookTime": 1797402882940,
+     "depth": 100460.42,
+     "seen": 8,
+     "previous": 228052.28,
+     "volume": 204428.69,
+     "p": 0.3857009,
+     "market": 199409.75,
+     "pMarket": 0.427023
+    },
+    {
+     "sym": "META",
+     "bookTime": 1797402882940,
+     "depth": 17479.11,
+     "seen": 10,
+     "previous": 4050.04,
+     "volume": 48915.8,
+     "p": 0.8884171,
+     "market": 49267.67,
+     "pMarket": 0.8889622
+    },
+    {
+     "sym": "TSLA",
+     "bookTime": 1797402882940,
+     "depth": 46541.92,
+     "seen": 7,
+     "previous": 890269.7,
+     "volume": 170230.48,
+     "p": 0.0813933,
+     "market": 167539.4,
+     "pMarket": 0.0794033
+    }
+   ]
+  },
+  {
+   "model": "HL-compact-v1",
+   "slot": 1797402600000,
+   "sealed": 1797402883731,
+   "source": "cloud",
+   "firstStart": 1797402900000,
+   "start": 1797405600000,
+   "end": 1797406500000,
+   "collected": 1797402883726,
+   "lead": 45,
+   "rows": [
+    {
+     "sym": "AAPL",
+     "bookTime": 1797402882940,
+     "depth": 58950.17,
+     "seen": 13,
+     "previous": 5496.38,
+     "volume": 17860.34,
+     "p": 0.81545,
+     "market": 14840.29,
+     "pMarket": 0.8011741
+    },
+    {
+     "sym": "MSFT",
+     "skip": "history",
+     "bookTime": 1797402882940,
+     "depth": 17088.15,
+     "availableBars": 59
+    },
+    {
+     "sym": "NVDA",
+     "bookTime": 1797402882940,
+     "depth": 722424.2,
+     "seen": 8,
+     "previous": 1115268.69,
+     "volume": 739862.99,
+     "p": 0.2255276,
+     "market": 808588.28,
+     "pMarket": 0.232009
+    },
+    {
+     "sym": "AMZN",
+     "bookTime": 1797402882940,
+     "depth": 43569.6,
+     "seen": 7,
+     "previous": 48518.42,
+     "volume": 38543.91,
+     "p": 0.5085928,
+     "market": 39336.54,
+     "pMarket": 0.5232256
+    },
+    {
+     "sym": "GOOGL",
+     "bookTime": 1797402882940,
+     "depth": 100460.42,
+     "seen": 8,
+     "previous": 228052.28,
+     "volume": 196976.51,
+     "p": 0.376263,
+     "market": 189973.83,
+     "pMarket": 0.3844868
+    },
+    {
+     "sym": "META",
+     "bookTime": 1797402882940,
+     "depth": 17479.11,
+     "seen": 10,
+     "previous": 4050.04,
+     "volume": 48322.32,
+     "p": 0.8871715,
+     "market": 43055.45,
+     "pMarket": 0.874049
+    },
+    {
+     "sym": "TSLA",
+     "bookTime": 1797402882940,
+     "depth": 46541.92,
+     "seen": 7,
+     "previous": 890269.7,
+     "volume": 157394.55,
+     "p": 0.0728808,
+     "market": 161982.63,
+     "pMarket": 0.0733751
+    }
+   ]
   }
  ]
 }
