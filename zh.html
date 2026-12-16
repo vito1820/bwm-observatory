@@ -184,7 +184,7 @@ function board(live) {
  const $=id=>(!live&&document.getElementById('ar-'+id))||document.getElementById(id)
  let now=Date.now(),archive=historyRows,dayRows=[],pool=[],view=[],page=0,period='hour',serial=0,latest=0
 
-let logAction=0
+let logAction=0,loadedDay=''
 const abbr={flat:'已空仓',gap:'持仓未对齐',late:'封存超时',conflict:'成交冲突',missing:'历史不足',source:'行情中断',drift:'起点仓位变化',limit:'流水覆盖不足',fills:'成交不全',clock:'快照超时',ambiguous:'持仓歧义',lookup:'查询失败',no_trades:'缺少成交'}
 const pill=(s,c='')=>'<span class="pill '+c+'">'+s+'</span>'
 const legend=(actual=true)=>'<div class="legend"><span><i class="key full"></i>BWM</span>'+(actual?'<span><i class="key actual"></i>'+L('Observed','实际')+'</span>':'')+'</div>'
@@ -246,6 +246,7 @@ function flatten(){
 }
 function render(){
  const v=$('symbol').value,d=$('date').value
+ if(live&&loadedDay!==d)return
 
  $('date').hidden=!live;$('duration').hidden=!live
  period=$('duration').value
@@ -326,6 +327,7 @@ if(live){
    $('date').value=date(clockNow||Date.now())
    follow=$('date').value===date(Date.now())
    page=0
+   if(loadedDay===$('date').value)render()
    refresh()
  }
 }
@@ -334,19 +336,24 @@ async function refresh(){
  const token=++serial,current=location.protocol==='file:'?lastDate:date(Date.now())
  if(follow)$('date').value=current
  const d=$('date').value||current
+ // Do not let the previous selection's rows and CSV outlive their filters.
+ if(loadedDay!==d){
+   dayRows=[];pool=[];view=[];loadedDay=''
+   $('csv').disabled=$('prev').disabled=$('next').disabled=true
+   for(const key of ['rows','page','count','listtitle'])$(key).replaceChildren()
+   $('display').hidden=false
+   $('message').hidden=true
+   $('caption').textContent=L('Loading forecasts…','读取预测中…')
+ }
  try{
   const result=await readDay(d)
   if(token!==serial)return
-  dayRows=result.rows;now=result.now;$('date').max=date(now)
+  loadedDay=d;dayRows=result.rows;now=result.now;$('date').max=date(now)
   if(d===date(now)&&dayRows.length)latest=Math.max(...dayRows.map(r=>r.seal))
-  if(!latest||d!==date(now)){
-    let check=await readDay(current)
-    if(!check.rows.length)check=await readDay(date(Date.parse(current)-86400000))
-    if(token!==serial)return
-    if(check.rows.length)latest=Math.max(...check.rows.map(r=>r.seal))
-  }
   $('message').hidden=true;render()
  }catch{
+  if(token!==serial)return
+  if(loadedDay!==d)$('caption').textContent=d+' UTC'
   $('message').textContent='GitHub 记录读取失败。请刷新页面，已显示的数据可能过期。';$('message').hidden=false
   if(live)$('status').innerHTML='<span class="negative">连接中断</span>'
  }
@@ -357,6 +364,7 @@ $('symbol').onchange=$('duration').onchange=()=>{page=0;render()}
 $('filter').onchange=()=>{page=0;listing()}
 
 $('csv').onclick=()=>{
+ if(live&&(loadedDay!==$('date').value||logAction!==+$('logAction').value||period!==$('duration').value))return
  const field=['reduce','add','close','reopen'][logAction]
  const output=logAction?[['id','symbol','sealed_ms','start_ms','end_ms','action','status','reason','probability','actual','brier','checked_ms','model_sha256']]:live?[['id','symbol','sealed_ms','start_ms','end_ms','status','reason','full','light','no_state','actual','full_brier','light_brier','no_state_brier','checked_ms','model_sha256']]:[['event_id','symbol','start_ms','holders','reductions','full_rate','light_rate','no_state_rate','full_brier','light_brier','no_state_brier']]
  for(const r of view)output.push(logAction?[r.id,r.sym,r.seal,r.t,r.until,field,r.state,r.why,r.full,r.actual,r.fullLoss,r.y?.checked,r.model]:live?[r.id,r.sym,r.seal,r.t,r.until,r.state,r.why,r.full,r.lite,r.zero,r.actual,r.fullLoss,r.liteLoss,r.zeroLoss,r.y?.checked,r.model]:[r.id,r.sym,r.t,r.n,r.actual,r.full,r.lite,r.zero,r.fullLoss,r.liteLoss,r.zeroLoss])
