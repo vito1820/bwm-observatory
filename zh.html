@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>行为世界模型 · BWM Observatory</title>
-<meta name="description" content="从个体到人群，推演市场的下一小时。查看逐户概率、重放历史异动、核对实际结果。">
+<meta name="description" content="观察七个市场的成交动态，核对每小时的群体行为预测。">
 <meta property="og:title" content="行为世界模型">
-<meta property="og:description" content="从个体到人群，推演市场的下一小时。查看逐户概率、重放历史异动、核对实际结果。">
+<meta property="og:description" content="观察七个市场的成交动态，核对每小时的群体行为预测。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vito1820.github.io/bwm-observatory/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -812,19 +812,243 @@ body.front{--ink:#151711;--muted:#50544b;--line:#dddfd6;--blue:#795800}
 #traceAsset{cursor:pointer}
 @media(max-width:760px){.dotCode{font-size:12px}.trackControls{gap:9px}#trackStats{margin:10px 0 14px}}
 
-</style></head><body class="front" id="home">
+body.front{min-height:100svh}
+body.front:is([data-view=sky],[data-view=portal],[data-view=trace]){background:#101112}
+body.front:not([data-view=sky]) header{position:relative;background:#101112}
+body.front:not([data-view=sky]) header .shell{min-height:72px}
+body.front:not([data-view=sky]) #sky,body.front:not([data-view=lab]) #lab,body.front:not([data-view=trace]) #trace,
+body.front:not([data-view=portal]) #portal,body.front:not([data-view=work]) :is(#work,footer.end),
+body.front:not([data-view=work],[data-view=ledger]) #research,body.front:is([data-view=trace],[data-view=sky],[data-view=lab]) main,
+body.front[data-view=ledger] #research>:not(#ledger),body.front[data-view=sky] #backHome{display:none}
+body.front[data-view=portal] main{width:100%;margin:0;padding:0}
+body.front[data-view=portal],body.front[data-view=portal] #portal{background:#161713}
+body.front[data-view=ledger] #research{border:none;padding:0}
+body.front[data-view=ledger] #ledger{padding-top:32px}
+body.front[data-view=work] #work{border:none}
+.front header #menuSwitch{order:4}
+.front header nav a[aria-current=page],.front header #backHome{color:var(--sun)}
+.front header .toolbar{isolation:isolate;position:relative;display:flex;align-items:center}
+.front header #menuSwitch{height:42px;width:40px;display:grid;place-items:center;color:var(--cream);margin-right:-8px}
+.front header #menuSwitch[aria-expanded=true],.front header #menuSwitch:hover{color:var(--sun)}
+#extraLinks{position:absolute;top:100%;right:0;min-width:185px;border:1px solid #3b3c37;background:#191a17;box-shadow:0 14px 35px #0005;padding:10px 0;border-radius:11px}
+.front header #extraLinks a{display:block;padding:13px 22px;text-align:left;white-space:nowrap}
+.front header #extraLinks a:hover{background:#282926;color:var(--sun);text-decoration:none}
+.front header #extraLinks .mobileOnly{display:none}
+#sky #live{margin:0;width:39.6vw;top:49.5%;padding:0;border:0;z-index:1;color:var(--cream);font-family:var(--font)}
+#sky h1,#sky h1:lang(zh-CN){font-size:5.32vw;font-weight:440;line-height:1.08;letter-spacing:-.062em;white-space:nowrap}
+#sky h1:lang(zh-CN){font-size:5.5vw;letter-spacing:-.045em;font-weight:550}
+#live .modelname{margin-bottom:clamp(11px,2vh,24px)}
+#scopeLine,#recent .scoretitle,#shortcuts,#openCurve{display:flex;align-items:center}
+#scopeLine{justify-content:space-between;gap:8px;margin:clamp(14px,2.2svh,34px) 0 clamp(20px,4svh,50px)}
+#scopeLine :is(span,button){margin:0;font:400 clamp(13px,1.06vw,21px)/1.45 var(--font);font-variant-numeric:tabular-nums;color:#c6c8bf;letter-spacing:.002em;white-space:nowrap}
+#scopeLine #accountBtn{background:none;padding:5px 0;border:none;border-radius:0;color:var(--cream)}
+#sky #latestValues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:0}
+#sky #latestValues button{text-align:left;display:grid;align-content:start;gap:10px;margin:0;background:none;border-top:1px solid #ffffff42;padding:clamp(15px,2.25svh,36px) 0 clamp(18px,3.1svh,42px);color:#c8c9c2;font:450 clamp(14px,1.17vw,26px)/1 var(--font);letter-spacing:-.015em;transition:color .18s}
+#sky #latestValues button b{color:var(--cream);font:450 clamp(23px,2.72vw,76px)/1.2 var(--font);letter-spacing:-.043em;font-variant-numeric:tabular-nums}
+#sky #latestValues button[aria-pressed=true]{box-shadow:inset 0 2px var(--sun);border-color:var(--sun)}
+#sky #latestValues button:is([aria-pressed=true],:hover),#sky #latestValues button:is([aria-pressed=true],:hover) b{color:var(--sun)}
+#sky #latestValues button:disabled{cursor:default;opacity:.6}
+#sky #recent{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(9px,1.16svh,22px);margin:0;padding:clamp(18px,3svh,43px) 0 0;border-top:1px solid #ffffff36;min-height:114px;align-content:start}
+#sky .scoretitle{justify-content:space-between;color:#e8e9e1;font-size:clamp(15px,1.23vw,26px);letter-spacing:-.014em;line-height:1.32;margin:0 0 .45em}
+#sky .scoretitle span+span{color:#b1b2a9;font-size:.85em;letter-spacing:0}
+.measure{display:grid;grid-template-columns:5.1em 1fr 4.35em;align-items:center;gap:1em;color:#dddcd6;font:400 clamp(14px,1.11vw,23px)/1.38 var(--font)}
+.measure:lang(zh-CN){grid-template-columns:2.4em 1fr 4em}
+.measure>i{background:#ffffff1c;height:5px;border-radius:1px}
+.measure i i{background:var(--sun);height:100%;display:block;border-radius:1px}
+.measure:last-child i i{background:#eeeede}
+#sky #recent .measure b{font:500 1.03em var(--mono);letter-spacing:-.025em;color:var(--sun);margin:0;text-align:right}
+#sky #recent .measure:last-child b{color:var(--cream)}
+#shortcuts{gap:clamp(21px,2.4vw,62px);margin-top:clamp(18px,2.6svh,32px)}
+#sky #shortcuts :is(button,a){text-decoration:none;font:500 clamp(14px,1vw,20px) var(--font);color:#e0dfd6;gap:.6em;padding:9px 0}
+#sky #shortcuts #openCurve{color:var(--sun)}
+#sky #shortcuts :is(button,a):hover,#sky #accountBtn:hover{color:var(--sun);text-decoration:underline;text-underline-offset:4px}
+#sky .sky-foot{display:grid;grid-template-columns:auto auto 1fr auto;gap:clamp(14px,2.3vw,60px)}
+#sky .sky-foot #stream{margin:0;padding:0;border:0;display:block}
+#sky #ticks{display:flex;align-items:center;justify-content:space-between;margin:0;gap:6px}
+#sky #ticks button{padding:10px 2px;font:400 clamp(11px,.94vw,20px) var(--mono);color:#b1b3ab;white-space:nowrap}
+#sky #ticks button:hover{color:var(--sun)}
+#sky #ticks b{color:var(--cream);font-weight:500}
+#sky #marketBeam{gap:8px;font-size:clamp(11px,.9vw,20px);letter-spacing:.01em;text-shadow:none;color:#dadad2}
+#sky #marketBeam.on{color:var(--sun)}
+#sky .beamClock{color:#a8a89d}
+#detail:has(#marketDetail){background:#171816;color:var(--cream);width:min(454px,92vw);border:1px solid #ffffff26;padding:25px 26px;box-shadow:0 20px 90px #0008}
+#detail:has(#marketDetail)::backdrop{background:#03040396;backdrop-filter:blur(6px)}
+#detail:has(#marketDetail) :is(h2,#close){color:var(--cream)}
+#detail:has(#marketDetail) h2{font-size:1.7rem;letter-spacing:-.045em;font-weight:500}
+#detail:has(#marketDetail) #close{color:#c4c5bc}
+#detail:has(#marketDetail) :focus-visible{outline-color:var(--sun)}
+#marketDetail .spotTime{font:13px var(--mono);color:#b9baaf;margin:6px 0 18px}
+.quoteLine{display:grid;grid-template-columns:1.5fr repeat(var(--qty),1fr);font-size:15px;align-items:center;color:#edeee5;padding:7px 0}
+.quoteLine:first-child,.quoteLine:last-child{color:#babbaf;font-size:13px}
+.quoteLine:first-child{border-bottom:1px solid #ffffff29;margin-bottom:6px}
+.quoteLine:last-child{border-top:1px solid #ffffff29;margin-top:6px;padding-top:13px}
+.quoteLine.picked{color:var(--sun)}
+.quoteLine span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.quoteLine small{display:block;color:inherit;font-size:12px}
+#marketDetail .miniPath{background:none;padding:12px 0 5px;border-top:1px solid #ffffff29;margin:10px 0 0;border-radius:0;gap:2px 8px}
+#marketDetail .miniPath strong{font-weight:500}
+#marketDetail .miniPath span{font-size:12px;color:#babbaf}
+#marketDetail #seeMarket{display:inline-block;color:#cccfc3;margin:12px 0 0;font-size:14px;text-decoration:none}
+#marketDetail #seeMarket:hover,#marketDetail .miniPath:hover strong{color:var(--sun);text-decoration:underline}
+#curveDetail #steps{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+#curveDetail #capturePlot{margin:16px 0}
+@media(max-width:1140px){
+ #sky #marketBeam .beamClock{display:none}
+ #sky #live{width:40.6vw}
+ #sky .sky-foot{gap:16px}
+ .front header nav a:nth-child(3){display:flex}
+}
+@media(min-width:761px) and (max-width:995px){
+ #sky #scopeLine :is(button,span){font-size:11px}
+ #sky .sky-foot{gap:10px}
+ #sky #ticks b{display:block;line-height:1.5}
+ body.front header .shell{grid-template-columns:auto 1fr auto}
+ body.front header nav{justify-content:center;gap:17px}
+ .front header nav a{font-size:14px}
+ .front header .brand span:not(.insignia){display:none}
+ .front header .toolbar{gap:14px}
+}
+@media(max-width:760px){
+ body.front header .shell,body.front:not([data-view=sky]) header .shell{display:flex;min-height:56px}
+ .front header .brand span:not(.insignia){display:inline;font-size:15px}
+ .front header .toolbar{gap:14px}
+ .front header #extraLinks .mobileOnly{display:block}
+ body.front:not([data-view=sky]) header .brand span:not(.insignia){display:none}
+ #sky{--foot:96px;--diam:min(79vw,clamp(195px,35svh,402px));height:max(100svh,calc(var(--diam) + 517px))}
+ #sky .globe{top:calc(48px + var(--diam)*.5)}
+ #sky #mapKey{top:95%;font-size:10px}
+ #sky #live{top:calc(50% + var(--diam)*.5 - 8px);width:min(calc(100% - 2 * var(--rim)),510px);left:50%;transform:translate(-50%,-50%);text-align:left}
+ #sky.dive #live{transform:translate(-60%,-50%)}
+ #sky.dive #globe{top:46%}
+ #sky #live .modelname{display:none}
+ #sky h1,#sky h1:lang(zh-CN){font-size:clamp(34px,10.5vw,48px);letter-spacing:-.045em}
+ #sky #scopeLine{margin:7px 0 13px}
+ #sky #scopeLine :is(button,span){font-size:clamp(11px,3.1vw,14px)}
+ #sky #latestValues button{gap:7px;font-size:14px;padding:15px 0}
+ #sky #latestValues button b{font-size:clamp(21px,6vw,31px)}
+ #sky #recent{padding-top:17px;gap:8px;min-height:103px}
+ #sky .scoretitle{font-size:15px;margin-bottom:4px}
+ .measure{font-size:13px}
+ #shortcuts{margin-top:8px;gap:24px}
+ #sky #shortcuts :is(button,a){font-size:13px}
+ #sky .sky-foot{grid-template-columns:auto 1fr auto;grid-template-rows:42px 44px;gap:0}
+ #sky .sky-foot #stream{grid-area:2/1/3/-1}
+ #sky .sky-foot #marketBeam{font-size:11px;max-width:none!important;text-align:center;justify-self:center}
+ #sky #ticks button{font-size:clamp(10px,2.82vw,14px);line-height:1.45;padding:3px 1px}
+ #sky #ticks b{display:block}
+ #sky .sky-foot :is(#freeze,#dive){width:29px;height:29px}
+ #detail:has(#marketDetail){padding:20px}
+ #marketDetail .miniPath{font-size:14px}
+ .quoteLine{font-size:14px}
+ .quoteLine:first-child,.quoteLine:last-child{font-size:12px}
+}
+@media(max-width:375px){
+ #sky #scopeLine :is(span,button){font-size:10.5px}
+ #sky #latestValues button b{font-size:20px}
+ .front header .toolbar{gap:10px}
+ #sky #ticks{gap:3px}
+}
+
+#sky #recent>div{width:100%;grid-column:1}
+#sky #marketBeam.on .beamClock{display:none}
+#sky .sky-copy h1{font-weight:400}
+#sky #live h1:lang(zh-CN){font-weight:540}
+#sky #live .scoretitle{gap:7px}
+#sky #live #scopeLine{flex-wrap:wrap}
+#sky #live #latestValues button b{font-size:clamp(22px,2.55vw,68px)}
+#sky #live #latestValues button:last-child{text-align:center}
+#sky #live #latestValues button:disabled{opacity:.8}
+@media(max-width:760px){
+  #sky #live #latestValues button b{font-size:clamp(19px,5.6vw,30px)}
+  #sky #live #latestValues button:last-child{text-align:center}
+  #sky #live #scopeLine{row-gap:0}
+  #sky #live .modelname{display:none}
+  #sky #live .scoretitle span+span{white-space:nowrap}
+  #sky #marketBeam.on .beamClock{display:inline}
+  #sky .sky-foot #marketBeam{gap:6px}
+  #sky #marketBeam,.wire #marketBeam{max-width:none}
+}
+@media(max-width:760px) and (max-height:741px){
+  #sky{--diam:min(74vw,33svh);height:max(100svh,calc(476px + var(--diam)));--foot:84px}
+  #sky .sky-foot{grid-template-rows:38px 39px}
+  #sky #latestValues button{padding:11px 0;gap:5px}
+  #sky #scopeLine{margin:5px 0 8px}
+  #sky #recent{padding-top:12px;gap:6px;min-height:84px}
+  #sky #live #shortcuts{margin-top:5px}
+}
+@media(min-width:761px) and (max-height:760px){
+  #sky #live #scopeLine{margin:12px 0 18px}
+  #sky #latestValues button{padding:15px 0 20px}
+  #sky #live #recent{padding-top:20px}
+}
+body.front[data-view=work] #ledger{display:none}
+#detail:has(#curveDetail,.samples){background:#181916;border:1px solid #ffffff26;color:var(--cream);box-shadow:0 20px 80px #0007;padding:24px}
+#detail:has(#curveDetail,.samples)::backdrop{background:#03040396;backdrop-filter:blur(6px)}
+#detail:has(#curveDetail,.samples) :is(h2,#steps span){color:var(--cream)}
+#detail:has(#curveDetail,.samples) :is(#close,p,small){color:#bfc1b7}
+#detail:has(#curveDetail,.samples) :is(.shead,#steps span+span){color:var(--sun)}
+#detail:has(#curveDetail,.samples) h2{font-weight:500}
+#detail:has(#curveDetail,.samples) :focus-visible{outline-color:var(--sun)}
+#detail .samples{border-color:#ffffff24;font-variant-numeric:tabular-nums}
+#detail .samples small{font-size:.9em}
+#detail .samples.shead+.samples{background:#ffdc300d;color:#ffdf61}
+#curveDetail #capturePlot svg text{fill:#c5c7bc}
+#curveDetail #capturePlot svg text.ahead{fill:var(--sun)}
+#curveDetail #capturePlot .rolltip{color:#191a18;border-color:transparent}
+#curveDetail #capturePlot .pair span{color:#191a18}
+#curveDetail #steps b{font-size:1.2em}
+#curveDetail #capturePlot svg text{font-size:11px}
+@media(max-width:550px){
+ #detail:has(.samples,#curveDetail){padding:17px 14px}
+ #detail:has(.samples) .foot{font-size:13px;margin-top:12px}
+ #detail .samples{font-size:clamp(11px,2.98vw,14px);gap:2px}
+ #detail .samples span:first-child{white-space:normal}
+ #curveDetail #capturePlot svg text{font-size:10px}
+}
+@media(max-width:360px){
+ #sky .sky-foot #marketBeam.on{font-size:10.5px}
+ #sky #live .scoretitle{font-size:13px}
+ #sky #live #scopeLine{font-size:11px}
+}
+#sky #live #latestValues button:last-child{text-align:left}
+#sky #live .measure b{white-space:nowrap}
+#menuSwitch{order:initial!important}
+.front header .toolbar a.locale{order:0}
+#sky #live #latestValues button span{color:inherit}
+#detail .samples.shead{background:#181916;color:var(--sun)}
+#sky.dive #mapKey{font-size:clamp(9px,1vw,14px)}
+@media(max-width:500px){
+  #sky.dive #mapKey #metric{max-width:68vw;white-space:normal}
+}
+
+</style></head><body data-view="sky" class="front" id="home">
 <header><div class="shell">
 <a class="brand" href="#home" aria-label="BWM Observatory"><span class="insignia" aria-hidden="true"><i></i><i></i><i></i></span><b>BWM</b> <span>Observatory</span></a>
 
-<nav aria-label="浏览"><a href="#trace">交易轨迹</a><a href="#replay">历史回放</a><a href="#work">研究</a></nav><div class="toolbar"><a class="jumpnow" href="#live">实时预测 <span aria-hidden="true">↘</span></a><a class="locale" href="./index.html">EN</a><a class="git" href="https://github.com/vito1820/bwm-observatory" rel="noreferrer" target="_blank">GitHub ↗</a></div>
+<nav aria-label="浏览"><a href="#trace">交易轨迹</a><a href="#replay">市场回放</a><a href="#lab">情景推演</a></nav>
+<div class="toolbar">
+ <a id="backHome" href="#home">← 观测台</a>
+ <a class="locale" href="./index.html">EN</a>
+ <button id="menuSwitch" aria-label="菜单" aria-expanded="false" aria-controls="extraLinks"><svg width="23" height="19" viewBox="0 0 24 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 5H23M1 13H23"/></svg></button>
+ <div id="extraLinks" hidden>
+  <a class="mobileOnly" href="#trace">交易轨迹</a><a class="mobileOnly" href="#replay">市场回放</a><a class="mobileOnly" href="#lab">情景推演</a>
+  <a href="#work">研究</a>
+  <a href="https://github.com/vito1820/bwm-observatory" target="_blank" rel="noreferrer">GitHub ↗</a>
+ </div>
+</div>
 </div></header>
 <section id="sky" aria-labelledby="sky-title">
   <canvas id="cosmos" aria-hidden="true"></canvas>
-  <div class="sky-copy">
+  <div class="sky-copy" id="live">
     <div class="modelname">行为世界模型</div>
-    <h1 id="sky-title">看见人群的<br><span>下一个小时。</span></h1>
-    <p>谁会加仓、减仓、离场或再入场？从每个账户的行动概率，推演群体的下一步。</p>
-    <div class="sky-actions"><a href="#lab" id="runCase"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 2Q1 0 3 1L13 7Q14.5 8 13 9L3 15Q1 16 1 14Z"/></svg>开始推演</a><a id="goTrace" href="#trace">看成交轨迹 ↘</a></div>
+    <h1 id="sky-title">群体<span>行为预测</span></h1>
+    <div id="scopeLine"><span id="liveMeta" role="status">一小时预测</span><button id="accountBtn" disabled></button></div>
+    <div id="latestValues" role="group" aria-label="一小时行动概率"></div>
+    <div id="recent"></div>
+    <div id="shortcuts">
+      <button id="openCurve" hidden><svg width="19" height="14" viewBox="0 0 19 14" fill="none" aria-hidden="true"><path d="M1 12L6 6L10 9L18 1" stroke="currentColor" stroke-width="1.7"/></svg>查看曲线</button>
+      <a href="#ledger">预测记录 ↗</a>
+    </div>
   </div>
   <div class="globe" id="globe" role="group" aria-label="七个市场。拖动旋转，点击查看各市场。">
     <div id="beacons"></div><div id="previewPath" aria-hidden="true" hidden></div>
@@ -835,12 +1059,10 @@ body.front{--ink:#151711;--muted:#50544b;--line:#dddfd6;--blue:#795800}
     </div>
   </div>
   <div class="sky-foot">
-    <div class="rotate">
-      <button id="freeze"></button>
-      <div id="dashes"></div>
-      <a href="#lab" id="useCase"><span id="caseWord"></span><span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="wire"><a href="#stream" id="marketBeam">正在连接行情</a><button id="dive" aria-expanded="false" aria-controls="globe"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
+    <button id="freeze"></button>
+    <div id="marketBeam">正在连接行情</div>
+    <div id="stream"><div id="ticks"></div></div>
+    <button id="dive" aria-expanded="false" aria-controls="globe"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
   </div>
 </section>
 <section id="lab" aria-labelledby="labTitle">
@@ -863,26 +1085,18 @@ body.front{--ink:#151711;--muted:#50544b;--line:#dddfd6;--blue:#795800}
    <h2 id="traceTitle">同一笔成交，两条轨迹。</h2>
   </div>
   <label>市场 <select id="traceAsset"></select></label></div>
-  <div class="trace-sub">A 挂单，B 吃单。BWM 根据各自的交易记录，每两分钟更新一次减仓概率。</div>
+  <div class="trace-sub">未来两分钟的减仓概率</div>
   <div id="trackChart"></div>
   <div id="trackRail"></div>
   <div class="dotCode">相对成交窗口的分钟数 · 实心点表示该段已减仓</div><div class="trackStats" id="trackStats"></div>
   <div class="trackControls">
     <button id="playPath"></button>
     <button id="stepPath"></button>
-    <button id="resetPath" aria-label="重置">↺</button>
     <div id="pathTime" aria-live="polite"></div>
   </div>
-  <details id="traceNotes"><summary>这两名交易者有什么关系？</summary><p>两名匿名交易者在 0 到 +2 分钟之间互为成交对手，挂单和吃单仅指这笔撮合。实际行为统计这段时间内的全部成交，减仓包含平仓和反手。每次预测只使用该户此前的成交和当时的市场信息，不输入对手身份。轨迹只能展示先后顺序，无法证明谁影响了谁。</p><p>每个市场选取一组能连续观察八个时点的历史样本。概率已取整，个例不用于衡量准确率。实时抽样使用独立的批内编号。</p></details>
  </div>
 </section>
-<main><section id="live" class="station">
- <div class="flex"><div><div class="indexline">BWM &nbsp; / &nbsp; 逐小时</div><h2 id="liveTitle">未来一小时</h2></div><button id="accountBtn" disabled>逐户概率 ↗</button></div>
- <div class="timepair"><div id="liveMeta"></div><a class="status" id="status" href="#ledger">核对中</a></div><div id="latestValues" class="actionbar"></div>
- <div id="steps" class="flex"></div><div id="capturePlot" class="viz"></div>
- <div id="recent"></div><div id="stream" hidden><div class="indexline">本分钟市场成交笔数 · <span id="minute"></span> UTC</div><div id="ticks"></div></div>
- </section>
- <div id="portal"><div class="shell"><section id="replay"><div class="flex parts"><h2 id="headline"></h2><div class="keyline"><span>实际</span><span>BWM</span></div></div>
+<main><div id="portal"><div class="shell"><section id="replay"><div class="flex parts"><h2 id="headline"></h2><div class="keyline"><span>实际</span><span>BWM</span></div></div>
  <div class="flex context"><span id="historyMeta"></span><span>30 天历史回放 · 2026</span></div>
  <div id="replayPlot" class="viz"></div><div id="actions" class="actionbar"></div>
  <div id="markets"></div><button id="clockResult"></button></section></div></div>
@@ -891,7 +1105,7 @@ body.front{--ink:#151711;--muted:#50544b;--line:#dddfd6;--blue:#795800}
  <div class="studylinks"><b>NVDA 回放</b><a href="#trend-maker">双边做市 ↗</a><a href="#trend-auto">程序化交易 ↗</a><a href="#trend-small">小额低频 ↗</a></div>
  <div class="studylinks"><a href="#paper">论文实验 ↓</a><a href="./market.json" download>按日数据 ↓</a><button id="rules">统计口径 ↗</button></div></section>
  <details id="research"><summary>逐条记录、基线与方法</summary>
-<section id="ledger"><div class="row headline"><div><div class="eyebrow" id="tag">BEHAVIORAL WORLD MODEL</div><h2 id="title">实时预测</h2><p id="caption">正在读取实验记录</p></div>
+<section id="ledger"><span id="status" hidden></span><div class="row headline"><div><div class="eyebrow" id="tag">BEHAVIORAL WORLD MODEL</div><h2 id="title">实时预测</h2><p id="caption">正在读取实验记录</p></div>
 <div class="choices"><select id="duration" aria-label="时长"><option value="hour">1 小时</option><option value="short">2 分钟</option></select></div></div>
 <div id="message" class="warning" role="status" hidden></div>
 <div id="display" hidden><section class="summary"><div class="outcome" id="score"></div><div class="chartwrap" id="graph"></div></section>
@@ -1107,7 +1321,7 @@ filters()
  }
 }
 const archiveDaily={"ALL":[{"date":"2026-09-18","n":11312,"c":[205.689786,81.724228,175.639164,29.064797],"a":[169,93,123,19],"p":[180.102801,71.529093,133.63261,23.501687]},{"date":"2026-09-19","n":11410,"c":[117.762028,35.72335,103.033016,13.000587],"a":[47,16,31,6],"p":[60.600234,25.221533,43.850472,7.116558]},{"date":"2026-09-20","n":11333,"c":[112.789072,37.213996,99.77284,14.529889],"a":[70,21,49,3],"p":[61.830202,38.030875,42.111004,8.270666]},{"date":"2026-09-21","n":11620,"c":[227.139791,87.135065,193.24985,30.595877],"a":[253,108,192,40],"p":[229.999285,99.933207,166.005341,33.088753]},{"date":"2026-09-22","n":12101,"c":[239.173638,90.114284,204.447264,32.977128],"a":[256,97,207,45],"p":[280.934918,99.280113,217.7992,41.031946]},{"date":"2026-09-23","n":12330,"c":[247.083785,93.764612,211.661775,39.203284],"a":[261,138,220,37],"p":[285.455191,100.913434,226.59237,40.883882]},{"date":"2026-09-24","n":11895,"c":[238.937914,90.510355,205.980181,32.63777],"a":[209,104,169,21],"p":[265.419345,95.895798,208.794068,39.347306]},{"date":"2026-09-25","n":11811,"c":[210.542307,83.339123,179.856664,28.863271],"a":[186,80,150,24],"p":[217.457612,82.940227,166.453664,29.481242]},{"date":"2026-09-26","n":12091,"c":[120.394638,36.652418,105.487743,13.525468],"a":[51,26,46,7],"p":[76.867823,32.109946,59.600335,9.835472]},{"date":"2026-09-27","n":12190,"c":[116.350707,39.774949,102.322837,14.628851],"a":[46,24,39,11],"p":[69.866004,36.914101,51.653274,9.434274]},{"date":"2026-09-28","n":12079,"c":[232.15172,88.927376,196.954265,30.46523],"a":[243,124,202,32],"p":[222.162508,115.718724,160.247123,30.190125]},{"date":"2026-09-29","n":11972,"c":[233.396424,89.132636,199.236643,31.55294],"a":[155,91,122,18],"p":[224.638442,93.442549,166.90195,31.229458]},{"date":"2026-09-30","n":12222,"c":[245.341921,93.59405,210.838806,38.925926],"a":[210,90,153,27],"p":[241.544151,90.131256,180.022118,34.946457]},{"date":"2026-10-01","n":11805,"c":[239.696065,90.383454,206.401293,33.274125],"a":[172,93,130,16],"p":[227.109943,88.175554,171.764871,32.787001]},{"date":"2026-10-02","n":11953,"c":[214.998678,84.875822,183.836078,29.644478],"a":[183,73,147,32],"p":[207.751031,84.865815,157.643516,27.964708]},{"date":"2026-10-03","n":11790,"c":[119.553438,36.37423,104.764823,13.021309],"a":[50,18,43,13],"p":[65.520049,26.215528,50.33553,7.899748]},{"date":"2026-10-04","n":11913,"c":[117.187524,38.944576,103.352388,15.104761],"a":[44,22,33,9],"p":[60.090014,35.9602,43.349871,8.497823]},{"date":"2026-10-05","n":11880,"c":[231.522335,88.009088,196.863705,30.898562],"a":[171,71,141,29],"p":[193.800545,86.29254,141.198928,25.635701]},{"date":"2026-10-06","n":11789,"c":[232.252783,87.811532,198.46986,32.066594],"a":[134,71,103,28],"p":[214.867241,85.123947,160.223491,31.076048]},{"date":"2026-10-07","n":11744,"c":[237.113837,90.670466,203.27369,37.980859],"a":[163,92,123,23],"p":[226.577173,85.480402,170.380798,33.346451]},{"date":"2026-10-08","n":11521,"c":[233.554269,87.579168,201.620102,32.43539],"a":[192,67,142,19],"p":[226.47156,87.894087,170.97495,33.485873]},{"date":"2026-10-09","n":11415,"c":[207.775062,82.740116,177.593834,29.034605],"a":[197,92,157,33],"p":[215.980684,83.009453,163.403204,30.081975]},{"date":"2026-10-10","n":11826,"c":[121.463641,37.511382,106.509532,13.548791],"a":[60,26,52,14],"p":[80.949751,31.860661,60.640967,10.64744]},{"date":"2026-10-11","n":11887,"c":[118.349901,39.882467,104.321778,15.506911],"a":[69,35,52,16],"p":[72.552325,38.463539,52.095634,10.458819]},{"date":"2026-10-12","n":11623,"c":[226.871086,86.593651,193.149807,30.588102],"a":[216,74,186,29],"p":[203.961191,86.874574,148.437205,27.62872]},{"date":"2026-10-13","n":11029,"c":[218.733245,83.234201,187.098324,30.436255],"a":[229,98,170,30],"p":[218.731714,91.168986,159.447661,32.310163]},{"date":"2026-10-14","n":11158,"c":[228.109517,87.629417,195.154603,36.322655],"a":[238,120,189,29],"p":[230.119215,88.909267,174.84446,35.023929]},{"date":"2026-10-15","n":10533,"c":[213.614714,81.172313,184.257831,29.713526],"a":[226,93,175,46],"p":[231.013897,89.526464,172.748293,34.583201]},{"date":"2026-10-16","n":11024,"c":[199.892335,79.673507,170.889655,28.197607],"a":[282,131,228,49],"p":[232.149098,102.33224,173.170818,34.267183]},{"date":"2026-10-17","n":10780,"c":[110.401237,34.040336,96.925866,12.493334],"a":[72,62,56,16],"p":[85.148702,42.666253,60.782697,12.490922]}],"AAPL":[{"date":"2026-09-18","n":1358,"c":[20.19861,7.987192,17.648054,2.69795],"a":[22,8,17,1],"p":[24.444782,9.519966,19.105477,3.422163]},{"date":"2026-09-19","n":1361,"c":[12.900136,3.361111,10.8745,1.704869],"a":[8,2,5,1],"p":[6.731948,2.219971,5.226372,0.807129]},{"date":"2026-09-20","n":1296,"c":[9.917073,2.648128,8.73851,1.235577],"a":[11,1,9,1],"p":[5.913276,3.539542,4.139751,0.74463]},{"date":"2026-09-21","n":1418,"c":[19.48882,6.934288,16.579153,2.543606],"a":[17,9,13,1],"p":[23.809999,10.494757,16.927763,3.165105]},{"date":"2026-09-22","n":1398,"c":[22.570432,7.794871,19.380798,2.473431],"a":[32,9,28,3],"p":[30.132623,10.495203,23.630171,4.339094]},{"date":"2026-09-23","n":1602,"c":[24.242425,7.623862,20.023941,3.386146],"a":[40,8,35,4],"p":[41.351339,11.985193,34.975143,5.73812]},{"date":"2026-09-24","n":1490,"c":[23.105799,6.421765,20.61475,2.3922],"a":[17,17,14,3],"p":[29.241273,12.237545,22.134276,3.723269]},{"date":"2026-09-25","n":1416,"c":[21.151407,8.505174,18.380764,2.744455],"a":[14,4,12,1],"p":[22.829033,7.863137,17.116131,2.756047]},{"date":"2026-09-26","n":1355,"c":[12.603175,3.315759,10.634026,1.676202],"a":[6,1,5,0],"p":[6.795613,2.460078,5.205014,0.788536]},{"date":"2026-09-27","n":1306,"c":[10.124911,2.800835,8.938297,1.278477],"a":[8,5,8,1],"p":[6.230565,4.150379,4.577541,0.7669]},{"date":"2026-09-28","n":1226,"c":[18.073388,6.265145,15.443044,2.329669],"a":[11,2,11,0],"p":[15.426633,7.325676,10.95261,1.739735]},{"date":"2026-09-29","n":1199,"c":[19.935115,6.884816,17.271566,2.005238],"a":[18,9,13,2],"p":[19.237376,8.272795,14.05992,2.411612]},{"date":"2026-09-30","n":1263,"c":[18.631152,5.742049,15.571485,2.565425],"a":[18,9,15,3],"p":[25.074317,7.682615,19.189119,3.448981]},{"date":"2026-10-01","n":1217,"c":[19.201943,5.37177,17.111574,2.029106],"a":[20,10,11,1],"p":[21.564523,8.324557,15.289834,2.92385]},{"date":"2026-10-02","n":1234,"c":[18.858832,7.610079,16.512972,2.435804],"a":[21,2,15,6],"p":[19.973698,7.499893,14.406303,2.549404]},{"date":"2026-10-03","n":1149,"c":[10.824897,2.936696,9.11333,1.399607],"a":[8,2,7,2],"p":[6.274096,2.184358,4.97194,0.972717]},{"date":"2026-10-04","n":1200,"c":[9.204482,2.533248,8.105939,1.108954],"a":[3,0,2,1],"p":[6.103199,2.938705,4.147413,0.957622]},{"date":"2026-10-05","n":1204,"c":[16.927049,5.981604,14.466131,2.247966],"a":[6,4,4,2],"p":[17.616023,6.346814,13.166286,2.4478]},{"date":"2026-10-06","n":1211,"c":[19.539459,6.89808,17.0462,2.00699],"a":[13,1,11,6],"p":[22.76299,6.528397,17.766634,3.763998]},{"date":"2026-10-07","n":1227,"c":[18.775543,5.776013,15.539049,2.566031],"a":[22,9,14,0],"p":[21.851997,7.47666,15.96698,3.077179]},{"date":"2026-10-08","n":1294,"c":[20.21744,5.54222,18.035328,2.057437],"a":[14,6,11,1],"p":[28.132732,7.164467,22.779391,4.147748]},{"date":"2026-10-09","n":1284,"c":[19.04721,7.626202,16.690272,2.435263],"a":[31,12,24,5],"p":[29.603958,10.008282,22.019739,4.519016]},{"date":"2026-10-10","n":1191,"c":[11.157001,3.019565,9.455577,1.512575],"a":[3,0,2,1],"p":[7.620368,2.426356,5.391795,1.103674]},{"date":"2026-10-11","n":1190,"c":[9.227145,2.495621,8.089122,1.224098],"a":[6,3,4,2],"p":[6.08903,3.594122,4.285902,1.052861]},{"date":"2026-10-12","n":1191,"c":[17.243979,6.110877,14.648225,2.205594],"a":[11,6,10,2],"p":[17.399534,6.647714,12.228189,2.40123]},{"date":"2026-10-13","n":1110,"c":[17.698008,6.224363,15.24395,1.873539],"a":[27,14,19,5],"p":[22.828527,9.553627,16.202932,3.424968]},{"date":"2026-10-14","n":1161,"c":[17.900863,5.586169,14.854557,2.50532],"a":[20,13,13,2],"p":[23.844111,7.84422,18.079321,3.581438]},{"date":"2026-10-15","n":1287,"c":[20.002859,5.525189,17.855529,2.033345],"a":[32,10,28,5],"p":[35.68985,9.355455,28.265201,5.127239]},{"date":"2026-10-16","n":1358,"c":[19.531151,7.997541,17.043921,2.594194],"a":[33,11,29,3],"p":[30.865254,10.610496,23.143831,4.216866]},{"date":"2026-10-17","n":1160,"c":[10.777294,2.97241,9.180446,1.459488],"a":[7,5,5,2],"p":[9.45234,3.498181,7.074877,1.282806]}],"AMZN":[{"date":"2026-09-18","n":1250,"c":[22.552193,6.756456,19.446006,3.040553],"a":[13,2,11,1],"p":[13.837752,6.040603,10.051326,1.512062]},{"date":"2026-09-19","n":1234,"c":[9.343697,2.914263,8.452861,0.826072],"a":[3,0,3,0],"p":[5.451976,2.012488,4.224916,0.760214]},{"date":"2026-09-20","n":1165,"c":[10.882603,2.944136,8.736974,1.633661],"a":[5,4,2,0],"p":[4.064424,2.822647,2.828133,0.505198]},{"date":"2026-09-21","n":1223,"c":[19.321836,6.535625,15.770568,2.290104],"a":[20,8,15,3],"p":[21.751563,9.046196,16.006032,3.352243]},{"date":"2026-09-22","n":1208,"c":[21.575465,10.026349,17.170457,2.910969],"a":[11,10,6,1],"p":[21.614094,8.346896,15.705987,2.97153]},{"date":"2026-09-23","n":1232,"c":[23.447102,9.827328,19.833972,3.360385],"a":[10,18,8,0],"p":[22.054482,9.674775,16.070242,2.733567]},{"date":"2026-09-24","n":1272,"c":[22.481501,8.654955,18.963253,3.401814],"a":[11,6,6,0],"p":[22.926701,8.635572,18.110813,3.251707]},{"date":"2026-09-25","n":1240,"c":[23.026002,6.53242,19.919272,3.088627],"a":[16,9,12,0],"p":[16.314074,8.345828,11.969737,1.945493]},{"date":"2026-09-26","n":1226,"c":[9.095432,2.729139,8.173613,0.858591],"a":[1,0,1,0],"p":[4.434519,2.406484,3.138497,0.404674]},{"date":"2026-09-27","n":1268,"c":[11.793041,3.193099,9.58129,1.765883],"a":[1,2,1,0],"p":[5.349793,3.201876,3.913314,0.74462]},{"date":"2026-09-28","n":1346,"c":[21.721084,7.205155,17.71406,2.538987],"a":[12,8,8,2],"p":[16.596979,9.677758,11.623522,1.745335]},{"date":"2026-09-29","n":1363,"c":[24.373682,11.698979,19.448667,3.208904],"a":[7,6,4,0],"p":[18.39832,8.780105,13.116143,2.186717]},{"date":"2026-09-30","n":1367,"c":[24.608119,10.72354,20.70299,3.436759],"a":[11,5,10,1],"p":[16.33674,6.439361,12.50595,1.860126]},{"date":"2026-10-01","n":1308,"c":[23.75936,9.028094,20.072927,3.604342],"a":[16,7,10,1],"p":[17.479115,7.158767,12.976475,2.168982]},{"date":"2026-10-02","n":1372,"c":[25.365257,7.620886,21.886672,3.446036],"a":[6,4,4,0],"p":[15.123053,6.768878,10.929379,1.616465]},{"date":"2026-10-03","n":1333,"c":[9.940621,3.01395,9.05621,0.97694],"a":[4,1,4,2],"p":[6.044624,2.435811,4.37231,0.669638]},{"date":"2026-10-04","n":1303,"c":[11.954959,3.350458,9.591174,1.762642],"a":[1,1,1,0],"p":[5.097337,3.085141,3.559663,0.734063]},{"date":"2026-10-05","n":1359,"c":[22.156814,7.307656,18.210498,2.651459],"a":[10,2,5,2],"p":[15.005267,7.407625,10.4315,1.610938]},{"date":"2026-10-06","n":1375,"c":[24.658409,11.739042,19.74285,3.347165],"a":[21,6,15,3],"p":[20.867303,8.528611,15.375873,2.607451]},{"date":"2026-10-07","n":1410,"c":[25.109254,10.856305,21.195136,3.527577],"a":[27,5,22,2],"p":[25.917421,8.409364,20.4537,3.473936]},{"date":"2026-10-08","n":1319,"c":[23.356073,8.535959,19.889609,3.664288],"a":[24,8,20,2],"p":[23.785871,8.914756,17.884874,3.360575]},{"date":"2026-10-09","n":1287,"c":[23.805239,6.996629,20.694876,3.291761],"a":[19,7,17,0],"p":[17.988787,7.010399,13.839691,2.241833]},{"date":"2026-10-10","n":1270,"c":[9.52964,2.998429,8.575884,0.936884],"a":[5,6,4,2],"p":[7.269218,3.51748,5.380232,1.053287]},{"date":"2026-10-11","n":1228,"c":[11.406986,3.079233,9.049785,1.692944],"a":[8,8,7,2],"p":[4.968094,3.403599,3.304214,0.683326]},{"date":"2026-10-12","n":1196,"c":[19.062198,6.408309,15.650081,2.246798],"a":[21,2,21,1],"p":[17.679145,7.447339,12.795547,2.415619]},{"date":"2026-10-13","n":1167,"c":[20.471222,9.689571,16.46055,2.805003],"a":[15,9,11,4],"p":[19.307819,7.295326,13.805063,2.729268]},{"date":"2026-10-14","n":1262,"c":[22.624831,9.93982,19.073406,3.094721],"a":[26,10,21,1],"p":[18.625104,5.957181,14.41197,2.591362]},{"date":"2026-10-15","n":1056,"c":[19.362706,7.511086,16.372883,3.013971],"a":[10,8,7,0],"p":[13.900236,5.939356,10.807335,1.785798]},{"date":"2026-10-16","n":1006,"c":[17.711187,5.366881,15.218874,2.364184],"a":[5,3,2,0],"p":[11.958863,4.195126,8.823833,1.439491]},{"date":"2026-10-17","n":1049,"c":[7.795015,2.446542,7.024728,0.836534],"a":[4,4,4,2],"p":[6.543552,2.653681,4.598752,1.002379]}],"GOOGL":[{"date":"2026-09-18","n":2038,"c":[32.905857,12.645233,29.124047,5.041826],"a":[51,20,35,4],"p":[34.811916,13.8096,25.291993,4.390552]},{"date":"2026-09-19","n":2105,"c":[25.810715,5.911469,23.103728,2.183478],"a":[10,5,5,0],"p":[12.637378,5.751648,8.616544,1.426461]},{"date":"2026-09-20","n":2055,"c":[24.050004,5.094727,22.183553,2.889825],"a":[14,3,12,0],"p":[12.494089,7.298214,8.212315,1.408597]},{"date":"2026-09-21","n":2063,"c":[43.553567,13.489593,37.691305,4.896188],"a":[33,20,26,5],"p":[37.179384,17.412727,26.755335,5.168624]},{"date":"2026-09-22","n":2060,"c":[44.635789,12.501603,38.167225,6.187596],"a":[46,15,37,5],"p":[38.396392,15.034831,28.513709,5.167417]},{"date":"2026-09-23","n":1965,"c":[37.844427,14.291711,33.784493,6.846407],"a":[24,42,20,3],"p":[39.374211,17.238064,30.180265,5.568321]},{"date":"2026-09-24","n":2181,"c":[41.883157,14.750564,36.736645,5.943115],"a":[28,31,15,2],"p":[47.237874,22.227026,35.922719,6.580729]},{"date":"2026-09-25","n":2185,"c":[34.948208,13.359939,30.883294,5.244458],"a":[17,14,10,3],"p":[31.804237,15.850992,23.520745,4.082213]},{"date":"2026-09-26","n":2133,"c":[25.929368,6.068005,23.249121,2.169785],"a":[6,2,4,0],"p":[9.682817,6.135063,6.935574,1.039806]},{"date":"2026-09-27","n":2133,"c":[24.594267,5.269246,22.604017,3.047411],"a":[7,3,6,1],"p":[9.474097,5.502529,6.779347,1.271876]},{"date":"2026-09-28","n":2086,"c":[43.789573,13.481843,37.863787,4.956321],"a":[17,15,14,4],"p":[28.283555,16.529156,19.237188,3.357672]},{"date":"2026-09-29","n":2123,"c":[46.060291,12.84209,39.255039,6.140698],"a":[14,13,7,1],"p":[27.205241,13.573516,18.621331,3.256105]},{"date":"2026-09-30","n":2196,"c":[41.265044,15.342142,36.867311,7.288667],"a":[50,9,33,3],"p":[34.265994,14.190287,23.762717,4.795809]},{"date":"2026-10-01","n":2043,"c":[38.668496,12.967922,33.922603,5.581792],"a":[42,25,34,5],"p":[46.623246,20.840593,34.086873,7.024616]},{"date":"2026-10-02","n":2252,"c":[36.078949,13.811112,31.817245,5.316793],"a":[41,16,33,6],"p":[47.656466,18.92601,36.650445,6.107638]},{"date":"2026-10-03","n":2378,"c":[29.098744,6.776415,25.983781,2.379675],"a":[10,9,8,2],"p":[14.78954,5.371937,11.932219,1.571502]},{"date":"2026-10-04","n":2437,"c":[28.660723,6.010143,26.327014,3.629636],"a":[5,6,2,0],"p":[11.047188,6.242539,8.650231,1.247034]},{"date":"2026-10-05","n":2453,"c":[51.753748,16.159048,44.663595,5.977468],"a":[42,13,37,3],"p":[39.700959,15.007093,29.965061,4.373563]},{"date":"2026-10-06","n":2199,"c":[46.261704,13.088354,39.46796,6.403446],"a":[20,14,17,0],"p":[35.400597,14.892411,25.525579,4.694212]},{"date":"2026-10-07","n":2203,"c":[42.641797,16.099676,38.141578,7.511521],"a":[27,19,18,6],"p":[39.015368,16.200177,27.07078,5.047689]},{"date":"2026-10-08","n":2121,"c":[40.638036,13.937822,35.766155,5.779875],"a":[49,11,34,2],"p":[37.134479,14.460134,27.555505,5.443374]},{"date":"2026-10-09","n":2032,"c":[32.857571,12.490732,29.030565,4.92651],"a":[31,9,23,2],"p":[27.520569,10.443625,18.709569,3.05324]},{"date":"2026-10-10","n":2195,"c":[26.846461,6.079573,24.085998,2.321317],"a":[11,4,9,1],"p":[15.000766,5.887082,10.451473,1.800866]},{"date":"2026-10-11","n":2159,"c":[24.966048,5.492796,23.053897,3.182748],"a":[14,2,11,5],"p":[14.044779,7.025423,10.25397,2.111052]},{"date":"2026-10-12","n":2190,"c":[46.270063,14.377519,39.842755,5.23716],"a":[38,11,28,4],"p":[36.363132,13.967032,27.466923,4.743724]},{"date":"2026-10-13","n":2099,"c":[44.688333,12.429963,38.161885,6.135689],"a":[55,16,46,8],"p":[42.211253,15.425071,30.250163,6.273016]},{"date":"2026-10-14","n":1869,"c":[35.846166,13.35053,32.039646,6.482257],"a":[38,18,29,5],"p":[34.783074,15.368109,23.99996,4.912181]},{"date":"2026-10-15","n":1770,"c":[33.394587,12.006848,29.31901,4.739703],"a":[42,8,27,6],"p":[36.817788,15.41403,25.363107,5.996278]},{"date":"2026-10-16","n":1803,"c":[29.232446,11.018924,25.933883,4.397507],"a":[21,18,17,4],"p":[27.17761,15.317123,19.693779,3.923351]},{"date":"2026-10-17","n":1760,"c":[21.298722,5.024708,19.071209,1.764715],"a":[5,6,5,1],"p":[11.364953,5.973445,7.197283,1.517984]}],"META":[{"date":"2026-09-18","n":1196,"c":[16.801928,7.394094,14.076103,1.399214],"a":[19,21,11,2],"p":[24.58069,10.269134,17.679241,3.258166]},{"date":"2026-09-19","n":1248,"c":[9.155305,2.341943,8.254074,1.181641],"a":[8,3,4,1],"p":[8.546001,4.477554,5.858735,1.020871]},{"date":"2026-09-20","n":1284,"c":[6.109101,4.146171,4.807465,0.284884],"a":[13,2,5,0],"p":[10.247153,6.638841,6.819073,1.512426]},{"date":"2026-09-21","n":1293,"c":[15.788042,7.728361,12.250449,0.949167],"a":[67,34,44,11],"p":[38.63232,19.171216,26.713018,6.179005]},{"date":"2026-09-22","n":1641,"c":[19.737114,7.795193,15.689662,1.466336],"a":[53,32,42,12],"p":[66.076048,24.837948,52.451278,10.974944]},{"date":"2026-09-23","n":2035,"c":[34.409038,10.010111,30.385643,4.793278],"a":[98,37,84,14],"p":[68.283996,27.049152,54.45456,10.282768]},{"date":"2026-09-24","n":1641,"c":[29.587226,11.982497,25.506328,2.117506],"a":[76,25,69,11],"p":[62.317305,19.677322,52.112489,11.137758]},{"date":"2026-09-25","n":1816,"c":[25.425354,10.624615,21.25401,1.980588],"a":[56,21,46,10],"p":[57.543596,18.572919,47.028928,8.751271]},{"date":"2026-09-26","n":2030,"c":[14.648236,3.821411,13.162449,1.83131],"a":[14,15,14,2],"p":[21.717875,9.515728,17.673983,3.012582]},{"date":"2026-09-27","n":2116,"c":[10.300354,7.093778,8.010104,0.516484],"a":[13,8,11,5],"p":[18.784497,9.093578,14.759559,2.623643]},{"date":"2026-09-28","n":1862,"c":[22.53046,10.808198,17.582094,1.385379],"a":[71,43,60,6],"p":[50.587014,28.632274,37.456649,7.30561]},{"date":"2026-09-29","n":1784,"c":[21.410239,8.924615,17.046473,1.585008],"a":[32,17,27,4],"p":[39.775974,17.775395,29.65873,5.652007]},{"date":"2026-09-30","n":1695,"c":[28.416645,8.538801,25.219929,3.895217],"a":[29,14,21,5],"p":[39.733892,14.8608,30.154956,6.108325]},{"date":"2026-10-01","n":1645,"c":[29.241848,12.078335,25.120047,2.239848],"a":[20,9,16,2],"p":[32.913556,12.040866,25.44619,4.439357]},{"date":"2026-10-02","n":1593,"c":[22.1467,9.25616,18.595031,1.845296],"a":[19,10,18,5],"p":[24.813839,10.974827,18.346399,2.999247]},{"date":"2026-10-03","n":1577,"c":[11.309409,2.977844,10.190124,1.303004],"a":[4,0,3,1],"p":[7.16869,3.129563,5.473789,0.809297]},{"date":"2026-10-04","n":1591,"c":[7.765826,5.451845,6.034376,0.343306],"a":[8,0,5,1],"p":[7.174242,4.535888,4.752783,0.956099]},{"date":"2026-10-05","n":1605,"c":[19.447577,9.416798,15.181658,1.119999],"a":[15,5,11,2],"p":[23.992597,12.238715,17.276561,3.148345]},{"date":"2026-10-06","n":1505,"c":[18.500133,7.481533,14.654712,1.436371],"a":[14,10,7,2],"p":[26.54295,10.970311,18.664288,3.653103]},{"date":"2026-10-07","n":1483,"c":[25.008032,7.368988,22.190734,3.539545],"a":[18,13,14,1],"p":[28.80898,11.955328,20.632852,4.098771]},{"date":"2026-10-08","n":1529,"c":[28.045278,11.433092,24.041235,2.185371],"a":[17,13,8,2],"p":[28.431536,12.795338,20.893366,3.916023]},{"date":"2026-10-09","n":1447,"c":[20.469151,8.782719,17.207326,1.629293],"a":[20,6,15,5],"p":[25.326171,9.732834,19.799689,3.432872]},{"date":"2026-10-10","n":1511,"c":[10.857576,2.813542,9.760432,1.288963],"a":[6,2,6,1],"p":[7.780908,3.976992,5.626917,0.927733]},{"date":"2026-10-11","n":1494,"c":[7.279655,5.043319,5.75321,0.335242],"a":[7,3,5,0],"p":[8.03736,4.725141,5.516915,1.235558]},{"date":"2026-10-12","n":1416,"c":[17.386864,8.4431,13.633388,1.034482],"a":[44,8,39,2],"p":[26.488749,13.548703,18.56015,3.651953]},{"date":"2026-10-13","n":1360,"c":[16.720273,6.813054,13.297819,1.240698],"a":[36,11,27,5],"p":[29.097136,11.883529,22.080299,4.58255]},{"date":"2026-10-14","n":1351,"c":[23.625669,6.859522,20.846068,3.225924],"a":[33,12,27,1],"p":[34.892792,10.733165,27.430919,5.266311]},{"date":"2026-10-15","n":1287,"c":[23.182466,9.46179,19.988705,1.798077],"a":[23,12,19,4],"p":[28.284649,10.738424,22.127142,4.426916]},{"date":"2026-10-16","n":1328,"c":[18.549826,8.10316,15.624008,1.561095],"a":[31,12,24,4],"p":[25.533455,11.161681,19.730692,3.681213]},{"date":"2026-10-17","n":1249,"c":[9.014206,2.188651,8.211581,1.127303],"a":[10,5,7,1],"p":[8.875194,5.084203,6.360518,1.20626]}],"MSFT":[{"date":"2026-09-18","n":1011,"c":[14.54103,6.663718,12.600772,1.871883],"a":[1,5,1,0],"p":[9.356232,3.524666,7.33152,1.061062]},{"date":"2026-09-19","n":1101,"c":[8.899286,2.603037,7.88379,0.896003],"a":[3,1,3,0],"p":[3.770104,1.352345,2.836192,0.423482]},{"date":"2026-09-20","n":1111,"c":[6.31839,3.178568,5.727269,0.61309],"a":[2,0,2,0],"p":[3.343468,1.885554,2.451858,0.436449]},{"date":"2026-09-21","n":1091,"c":[14.739634,6.08271,12.887212,1.285565],"a":[7,3,5,0],"p":[12.012714,4.580616,9.145977,1.367322]},{"date":"2026-09-22","n":1107,"c":[16.957017,6.812051,15.113581,1.563002],"a":[21,8,17,4],"p":[16.083503,6.381683,12.036828,2.032428]},{"date":"2026-09-23","n":1082,"c":[18.378748,7.956843,16.507049,2.246139],"a":[8,6,6,2],"p":[16.147377,5.632646,12.283711,2.092184]},{"date":"2026-09-24","n":1123,"c":[17.007061,9.125471,14.271323,1.843297],"a":[15,3,14,2],"p":[17.998463,4.430204,14.845762,2.379893]},{"date":"2026-09-25","n":1110,"c":[16.658844,7.680964,14.453275,2.205086],"a":[25,6,20,2],"p":[19.355977,5.931993,14.527595,2.599892]},{"date":"2026-09-26","n":1160,"c":[8.888323,2.974445,7.776732,0.989928],"a":[10,0,9,2],"p":[8.909838,2.493786,7.284498,1.369899]},{"date":"2026-09-27","n":1121,"c":[6.292367,3.093112,5.711821,0.568997],"a":[3,2,2,0],"p":[6.164063,2.747914,4.902242,0.910667]},{"date":"2026-09-28","n":1143,"c":[14.908798,6.21226,12.93747,1.319074],"a":[27,4,23,5],"p":[20.105142,7.25346,15.670201,2.825061]},{"date":"2026-09-29","n":1219,"c":[18.656059,7.64942,16.565993,1.832944],"a":[17,4,16,2],"p":[23.468675,5.905302,19.414824,3.280031]},{"date":"2026-09-30","n":1289,"c":[22.808752,9.482954,20.367329,2.888498],"a":[34,5,30,4],"p":[30.7899,7.706728,25.444928,4.966942]},{"date":"2026-10-01","n":1153,"c":[17.543009,9.551385,14.815603,1.96251],"a":[20,6,18,3],"p":[22.66471,5.556582,19.170811,3.850466]},{"date":"2026-10-02","n":1173,"c":[17.457392,8.086178,15.052102,2.314708],"a":[4,1,4,0],"p":[16.40656,5.141591,13.337944,2.08997]},{"date":"2026-10-03","n":1172,"c":[8.817852,2.799342,7.772457,0.979218],"a":[3,1,3,1],"p":[4.110093,1.517649,3.168095,0.460835]},{"date":"2026-10-04","n":1161,"c":[6.594302,3.298111,6.020243,0.620388],"a":[3,0,3,1],"p":[3.588127,1.830299,2.569935,0.404593]},{"date":"2026-10-05","n":1047,"c":[13.643472,5.658974,11.919228,1.192146],"a":[24,8,21,5],"p":[13.935568,6.122564,10.190876,1.785759]},{"date":"2026-10-06","n":1069,"c":[16.676714,6.421201,14.910097,1.715448],"a":[9,4,8,3],"p":[14.658174,4.712383,11.150912,2.021777]},{"date":"2026-10-07","n":1025,"c":[18.100077,7.495625,16.189705,2.40531],"a":[4,4,4,0],"p":[14.702984,4.552382,11.831289,2.18247]},{"date":"2026-10-08","n":1066,"c":[16.061667,8.840368,13.497151,1.898254],"a":[9,3,8,1],"p":[17.681995,5.639642,14.391209,2.662802]},{"date":"2026-10-09","n":1022,"c":[15.540474,7.416067,13.438231,2.068414],"a":[6,9,4,0],"p":[13.827927,4.985077,10.343037,1.819928]},{"date":"2026-10-10","n":1039,"c":[8.162736,2.484723,7.217783,0.930105],"a":[9,2,6,1],"p":[6.14192,2.403225,4.310976,0.841053]},{"date":"2026-10-11","n":1024,"c":[5.764399,2.859576,5.214257,0.560498],"a":[4,5,2,1],"p":[5.753864,3.409626,3.368076,0.756089]},{"date":"2026-10-12","n":1057,"c":[13.814547,5.856897,12.126275,1.197301],"a":[13,4,10,4],"p":[16.574491,6.396388,11.401856,2.374487]},{"date":"2026-10-13","n":1092,"c":[17.201152,6.948214,15.382262,1.730398],"a":[28,11,21,3],"p":[19.769015,7.676484,14.649972,2.93539]},{"date":"2026-10-14","n":1074,"c":[18.46772,7.61595,16.538427,2.425107],"a":[12,6,7,1],"p":[16.554755,5.971193,12.292726,2.33138]},{"date":"2026-10-15","n":1094,"c":[16.522567,8.855349,13.945693,1.797902],"a":[21,8,15,2],"p":[18.839207,5.886597,14.251967,2.58252]},{"date":"2026-10-16","n":1014,"c":[14.621594,6.57024,12.674769,1.85752],"a":[9,4,7,1],"p":[12.611584,4.117436,9.419439,1.540912]},{"date":"2026-10-17","n":982,"c":[7.729384,2.371545,6.847895,0.813476],"a":[2,3,1,0],"p":[5.12769,2.355978,3.386825,0.5912]}],"NVDA":[{"date":"2026-09-18","n":2951,"c":[67.752362,28.793111,56.239773,10.733686],"a":[44,23,33,7],"p":[48.720312,20.279099,35.624239,6.701203]},{"date":"2026-09-19","n":2849,"c":[34.773011,13.717331,29.422055,4.071852],"a":[11,4,7,4],"p":[14.519925,6.102701,10.447254,1.638563]},{"date":"2026-09-20","n":2837,"c":[34.849794,12.748028,30.683371,4.930565],"a":[20,7,14,1],"p":[16.742916,10.308959,11.286989,2.459019]},{"date":"2026-09-21","n":2851,"c":[71.631691,29.964483,61.400283,12.750969],"a":[76,20,61,13],"p":[55.118489,23.82342,39.325819,7.674964]},{"date":"2026-09-22","n":2984,"c":[72.445883,32.304065,63.1509,12.183889],"a":[52,13,44,11],"p":[66.805003,21.599919,51.980279,9.336709]},{"date":"2026-09-23","n":2849,"c":[70.176438,30.278378,58.329735,12.320281],"a":[54,19,44,8],"p":[63.985994,18.410365,51.764995,9.398519]},{"date":"2026-09-24","n":2709,"c":[66.333955,27.342514,57.390401,11.307253],"a":[39,14,34,2],"p":[51.912663,18.11967,39.933249,7.64275]},{"date":"2026-09-25","n":2554,"c":[58.154467,25.040063,48.26499,9.189654],"a":[33,8,28,3],"p":[38.524849,15.552171,28.352218,5.047286]},{"date":"2026-09-26","n":2581,"c":[31.484389,12.533303,26.698212,3.682541],"a":[7,1,6,0],"p":[13.163637,4.841786,9.927436,1.506186]},{"date":"2026-09-27","n":2598,"c":[31.948415,11.690742,28.086438,4.497553],"a":[8,2,6,2],"p":[12.448229,6.800493,9.048054,1.604014]},{"date":"2026-09-28","n":2728,"c":[67.666991,28.328132,58.031238,12.113798],"a":[78,23,61,13],"p":[53.781211,29.813189,38.85011,7.902061]},{"date":"2026-09-29","n":2655,"c":[63.870754,28.590055,55.798876,10.78496],"a":[39,22,35,4],"p":[56.791579,23.103113,41.241711,8.075831]},{"date":"2026-09-30","n":2711,"c":[66.992251,28.752387,55.752637,11.861756],"a":[37,24,21,8],"p":[53.372432,21.601678,37.864115,7.251752]},{"date":"2026-10-01","n":2708,"c":[66.237524,27.120359,57.271127,11.385326],"a":[35,20,25,1],"p":[48.029147,20.316582,35.529687,6.709743]},{"date":"2026-10-02","n":2682,"c":[60.611678,25.752093,50.34887,9.476662],"a":[55,33,42,12],"p":[51.819501,22.77811,39.987138,7.806166]},{"date":"2026-10-03","n":2711,"c":[33.106087,13.051268,27.982064,3.906882],"a":[13,3,12,3],"p":[17.180071,7.962079,13.253607,2.27167]},{"date":"2026-10-04","n":2717,"c":[33.503558,12.252458,29.423821,4.807837],"a":[16,10,14,4],"p":[17.507831,12.620529,12.547157,2.70586]},{"date":"2026-10-05","n":2675,"c":[67.784285,28.182643,58.302592,12.260181],"a":[36,23,31,7],"p":[46.681776,21.892683,34.09136,6.725328]},{"date":"2026-10-06","n":2775,"c":[67.265407,29.935336,58.572437,11.334169],"a":[42,26,34,11],"p":[61.916645,28.193534,47.046163,9.680301]},{"date":"2026-10-07","n":2782,"c":[67.366954,29.033646,55.920225,11.84756],"a":[45,32,34,10],"p":[60.960191,25.460334,46.945583,10.146747]},{"date":"2026-10-08","n":2678,"c":[65.272027,26.693648,56.628491,11.142484],"a":[59,22,46,9],"p":[59.984588,25.952362,44.717411,9.142452]},{"date":"2026-10-09","n":2900,"c":[65.95716,28.208297,54.757095,10.351521],"a":[56,36,48,13],"p":[69.059034,27.799943,54.434113,9.927839]},{"date":"2026-10-10","n":3150,"c":[38.398138,15.45308,32.622818,4.528861],"a":[15,10,15,5],"p":[26.917673,10.357176,21.865976,3.458353]},{"date":"2026-10-11","n":3317,"c":[40.799498,15.009615,35.899684,5.827464],"a":[24,10,19,3],"p":[24.250294,11.742568,18.549216,3.236961]},{"date":"2026-10-12","n":3115,"c":[75.990433,31.331064,65.286955,13.688172],"a":[63,34,57,11],"p":[62.250667,27.961374,47.309111,8.507505]},{"date":"2026-10-13","n":2763,"c":[67.115046,30.102259,58.525473,11.381786],"a":[47,27,32,4],"p":[56.399929,28.889506,40.618514,8.083727]},{"date":"2026-10-14","n":2853,"c":[69.979266,30.096836,58.085292,12.175909],"a":[81,43,70,12],"p":[64.451769,28.91418,49.406251,10.331232]},{"date":"2026-10-15","n":2542,"c":[62.004555,25.6263,53.654189,10.690407],"a":[66,35,55,17],"p":[62.255533,28.458447,46.547283,9.489241]},{"date":"2026-10-16","n":2590,"c":[59.947977,25.546736,49.844902,9.566408],"a":[51,25,43,10],"p":[54.410805,25.78096,40.568612,8.428324]},{"date":"2026-10-17","n":2636,"c":[32.062979,12.821802,27.145235,3.739285],"a":[31,21,27,8],"p":[24.584096,12.546171,18.287751,4.163047]}],"TSLA":[{"date":"2026-09-18","n":1508,"c":[30.937805,11.484424,26.504409,4.279685],"a":[19,14,15,4],"p":[24.351117,8.086025,18.548814,3.15648]},{"date":"2026-09-19","n":1512,"c":[16.879877,4.874196,15.042009,2.136674],"a":[4,1,4,0],"p":[8.942902,3.304828,6.640459,1.039838]},{"date":"2026-09-20","n":1585,"c":[20.662106,6.454237,18.895698,2.942288],"a":[5,4,5,1],"p":[9.024877,5.537118,6.372885,1.204347]},{"date":"2026-09-21","n":1681,"c":[42.616201,16.400004,36.67088,5.880279],"a":[33,14,28,7],"p":[41.494816,15.404276,31.131395,6.181489]},{"date":"2026-09-22","n":1703,"c":[41.251938,12.880151,35.77464,6.191906],"a":[41,10,33,9],"p":[41.827256,12.583634,33.480948,6.209824]},{"date":"2026-09-23","n":1565,"c":[38.585607,13.776379,32.796942,6.250648],"a":[27,8,23,6],"p":[34.257792,10.923239,26.863453,5.070404]},{"date":"2026-09-24","n":1479,"c":[38.539215,12.232588,32.497481,5.632585],"a":[23,8,17,1],"p":[33.785066,10.56846,25.73476,4.6312]},{"date":"2026-09-25","n":1490,"c":[31.178024,11.595949,26.70106,4.410404],"a":[25,18,22,5],"p":[31.085845,10.823188,23.93831,4.299039]},{"date":"2026-09-26","n":1606,"c":[17.745714,5.210356,15.793589,2.317112],"a":[7,7,7,3],"p":[12.163523,4.257021,9.435332,1.713788]},{"date":"2026-09-27","n":1648,"c":[21.297352,6.634137,19.39087,2.954046],"a":[6,2,5,2],"p":[11.414759,5.417333,7.673216,1.512555]},{"date":"2026-09-28","n":1688,"c":[43.461427,16.626644,37.382572,5.822001],"a":[27,29,25,2],"p":[37.381976,16.487209,26.456843,5.314651]},{"date":"2026-09-29","n":1629,"c":[39.090283,12.54266,33.85003,5.995188],"a":[28,20,20,5],"p":[39.761276,16.032323,30.789291,6.367155]},{"date":"2026-09-30","n":1701,"c":[42.619959,15.012177,36.357125,6.989604],"a":[31,24,23,3],"p":[41.970876,17.649787,31.100333,6.514523]},{"date":"2026-10-01","n":1731,"c":[45.043885,14.26559,38.087413,6.471202],"a":[19,16,16,3],"p":[37.835646,13.937607,29.265001,5.669988]},{"date":"2026-10-02","n":1647,"c":[34.479871,12.739315,29.623185,4.809178],"a":[37,7,31,3],"p":[31.957914,12.776506,23.985909,4.795819]},{"date":"2026-10-03","n":1470,"c":[16.455828,4.818715,14.666858,2.075983],"a":[8,2,6,2],"p":[9.952935,3.614131,7.16357,1.14409]},{"date":"2026-10-04","n":1504,"c":[19.503674,6.048314,17.849821,2.831998],"a":[8,5,6,2],"p":[9.572089,4.707099,7.122691,1.492552]},{"date":"2026-10-05","n":1537,"c":[39.809391,15.302366,34.120004,5.449344],"a":[38,16,32,8],"p":[36.868355,17.277046,26.077284,5.543968]},{"date":"2026-10-06","n":1655,"c":[39.350957,12.247986,34.075602,5.823006],"a":[15,10,11,3],"p":[32.718581,11.2983,24.694043,4.655206]},{"date":"2026-10-07","n":1614,"c":[40.11218,14.040215,34.097262,6.583315],"a":[20,10,17,4],"p":[35.320232,11.426157,27.479615,5.319659]},{"date":"2026-10-08","n":1514,"c":[39.963747,12.59606,33.762134,5.70768],"a":[20,4,15,2],"p":[31.32036,12.967389,22.753195,4.812899]},{"date":"2026-10-09","n":1443,"c":[30.098258,11.219469,25.775469,4.331844],"a":[34,13,26,8],"p":[32.654238,13.029292,24.257365,5.087246]},{"date":"2026-10-10","n":1470,"c":[16.512089,4.662471,14.791042,2.030085],"a":[11,2,10,3],"p":[10.218898,3.29235,7.613598,1.462473]},{"date":"2026-10-11","n":1475,"c":[18.90617,5.902308,17.261823,2.683917],"a":[6,4,4,3],"p":[9.408906,4.563061,6.817341,1.382973]},{"date":"2026-10-12","n":1458,"c":[37.103002,14.065886,31.96213,4.978593],"a":[26,9,21,5],"p":[27.205474,10.906024,18.675429,3.534203]},{"date":"2026-10-13","n":1438,"c":[34.83921,11.026777,30.026384,5.269143],"a":[21,10,14,1],"p":[29.118036,10.445443,21.840718,4.281244]},{"date":"2026-10-14","n":1588,"c":[39.665002,14.180588,33.717209,6.413417],"a":[28,18,22,7],"p":[36.96761,14.12122,29.223312,6.010025]},{"date":"2026-10-15","n":1497,"c":[39.144972,12.18575,33.121821,5.64012],"a":[32,12,24,12],"p":[35.226634,13.734154,25.386258,5.175208]},{"date":"2026-10-16","n":1925,"c":[40.298154,15.070024,34.549299,5.8567],"a":[132,58,106,27],"p":[69.591528,31.149417,51.790632,11.037026]},{"date":"2026-10-17","n":1944,"c":[21.723637,6.214678,19.444773,2.752532],"a":[13,18,7,2],"p":[19.200877,10.554595,13.87669,2.727246]}]}
-const actionTitles=L(['Reduce','Add','Close','Reopen'],['减仓','加仓','平仓','重新开仓'])
+const actionTitles=L(['Reduce','Add','Close','Reopen'],['减仓','加仓','平仓','再入场'])
 const HH=3600000,clock=t=>stamp(t).slice(6,11)
 const seriesColor=['#dedfd5','#ffdb32']
 const profiles={twoSided:L('Two-sided','双边做市倾向'),rapid:L('Rapid trading','高频成交'),small:L('Small, infrequent','小额低频')}
@@ -1128,11 +1342,11 @@ function lineview(root,points,{forward=false,title}){
  const Y=v=>base-v/limit*(base-top)
  const txt=(x,y,v,align='start',cls='')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+v+'</text>'
  const path=(d,s,w=1,dash='')=>'<path d="'+d+'" stroke="'+s+'" fill="none" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'
- const dot=(i,v,c,r=4)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+r+'" fill="'+c+'" stroke="'+(forward?'white':'#04152d')+'" stroke-width="2"/>'
+ const dot=(i,v,c,r=4)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+r+'" fill="'+c+'" stroke="'+(forward?'#181916':'#161713')+'" stroke-width="2"/>'
  const line=(key,lo,hi)=>points.slice(lo,hi+1).map((v,j)=>(j?'L':'M')+X(lo+j).toFixed(1)+' '+Y(v[key]).toFixed(1)).join(' ')
- const tints=forward?['#24251f','#a27a04']:seriesColor,grid=forward?'#e0e2d8':'#ffffff23',gid='shade'+root.id
+ const tints=forward?['#eeeeea','#ffdb32']:seriesColor,grid=forward?'#ffffff30':'#ffffff23',gid='shade'+root.id
  let svg='<svg role="img" viewBox="0 0 '+W+' '+H+'" aria-label="'+title+'"><defs><linearGradient id="'+gid+'" x2="0" y2="1"><stop stop-color="'+tints[0]+'" stop-opacity="0.22"/><stop offset="100%" stop-color="'+tints[0]+'" stop-opacity="0"/></linearGradient></defs>'
- if(forward)svg+='<rect x="'+X(last-1)+'" y="0" width="'+(W-X(last-1))+'" height="'+(base+1)+'" fill="#fffbe2"/>'
+ if(forward)svg+='<rect x="'+X(last-1)+'" y="0" width="'+(W-X(last-1))+'" height="'+(base+1)+'" fill="#ffdb3210"/>'
  for(let j=0;j<5;j++){
   const v=limit*j/4
   svg+=txt(0,Y(v)+4,+((v*100).toFixed(limit<.004?3:2))+'%')+path('M'+left+' '+Y(v)+'H'+right,grid,1,j?'3 5':'')
@@ -1143,7 +1357,7 @@ function lineview(root,points,{forward=false,title}){
  const tr=line('a',0,end)
  svg+='<path d="'+tr+'L'+X(end)+' '+base+'H'+left+'Z" fill="url(#'+gid+')"/>'+path(tr,tints[0],2.35)
  if(forward){
-   svg+=path('M'+X(end)+' 0V'+base,'#819fc3',1,'3 4')+path('M'+X(end)+' '+Y(points[end].a)+'L'+X(last)+' '+Y(points[last].p),tints[1],2.7,'6 5')
+   svg+=path('M'+X(end)+' 0V'+base,'#9b9c93',1,'3 4')+path('M'+X(end)+' '+Y(points[end].a)+'L'+X(last)+' '+Y(points[last].p),tints[1],2.7,'6 5')
  }else svg+=path(line('p',0,last),tints[1],2.45)
  svg+=dot(end,points[end].a,tints[0],4.4)+dot(last,points[last].p,tints[1],5.2)
  root.innerHTML=svg+'<g class="cross"></g></svg><div class="rolltip" hidden></div>'
@@ -1202,73 +1416,94 @@ function drawer(){
    return sub.length>=3?entry(v+' · '+sub.length,actionTitles.map((_,i)=>mean(sub.map(r=>probs(r)[i])))):''
  }).join('')
  const columns='<div class="samples shead"><span>'+header+'</span>'+actionTitles.map(t=>'<span>'+t+'</span>').join('')+'</div>'
- modal(L('Account probabilities','逐户行动概率'),'<p class="foot">'+stamp(clockNow)+' UTC · '+L('Latest sample · 1 hour','最新一批 · 未来一小时')+'</p>'+columns+entry(L('All','全部')+' · '+batch.length,actionTitles.map((_,i)=>mean(batch.map(r=>probs(r)[i]).filter(Number.isFinite))))+summary+batch.map(r=>entry(r.sym+' #'+r.id.split('-').at(-1),probs(r),chips(r))).join('')+'<p class="foot">'+L('Patterns can overlap. Each ID lasts one batch. The curve uses the subset with complete history.','可同时具有多种交易倾向。编号仅在本批有效。实时曲线只纳入历史完整的持仓。')+'</p>')
+ modal(L('Account probabilities','逐户行动概率'),'<p class="foot">'+stamp(clockNow)+' UTC · '+L('Hourly sample','一小时抽样')+'</p>'+columns+entry(L('All','全部')+' · '+batch.length,actionTitles.map((_,i)=>mean(batch.map(r=>probs(r)[i]).filter(Number.isFinite))))+summary+batch.map(r=>entry(r.sym+' #'+r.id.split('-').at(-1),probs(r),chips(r))).join('')+'<p class="foot">'+L('Patterns can overlap. Each ID lasts one batch.','可同时具有多种交易倾向。编号仅在本批有效。')+'</p>')
 }
 $('accountBtn').onclick=drawer
+let refreshFailed=false
+const actLabel=actionTitles
+function periodLabel(start){
+ return (date(start)===date(Date.now())?'':stamp(start).slice(0,6))+clock(start)+'–'+clock(start+HH)+' UTC'
+}
+function paintClock(){
+ const stampText=!batch.length?L('Waiting for forecasts','等待预测'):periodLabel(clockNow)
+ const tag=refreshFailed?L('Offline','更新失败'):batch.length&&Date.now()>=cutAt?L('Ended','已到期'):''
+ const label=stampText+(tag?' · '+tag:'')
+ if($('liveMeta').textContent!==label){$('liveMeta').textContent=label;window.dispatchEvent(new Event('bwm-clock'))}
+}
+setInterval(paintClock,5000)
+$('openCurve').onclick=()=>{
+ if(!curveNow)return
+ const k=nowAct,model=curveNow.expected[k],n=curveNow.n
+ const p=curveNow.totals.map((r,j)=>({d:clock(clockNow-(36-j)*300000),a:r[k]/n}))
+ p.push({d:clock(cutAt),p:model})
+ const label=L('Matched history · '+n+' of '+batch.length+' positions','历史完整的持仓 · '+n+' / '+batch.length)
+ modal(actLabel[k]+' · '+L('1h probability','一小时概率'),'<div id="curveDetail"><p>'+label+'</p><div id="steps"><span>'+L('Prior hour','前一小时')+' <b>'+pct(p[36].a)+'</b></span><span>'+L('Forecast','预测')+' <b>'+pct(model)+'</b></span></div><div id="capturePlot" class="viz"></div><small>'+L('UTC · The dashed line connects to a single one-hour forecast.','UTC · 虚线连接一小时后的单个预测值。')+'</small></div>')
+ const root=$('capturePlot')
+ const draw=()=>lineview(root,p,{forward:true,title:actLabel[k]+' · '+label})
+ draw()
+ const ro=new ResizeObserver(draw)
+ ro.observe(root)
+ $('detail').addEventListener('close',()=>ro.disconnect(),{once:true})
+}
 function renderLatest(){
  const n=batch.length
- if(!n){
-  $('liveTitle').textContent=L('Hourly forecasts','逐小时推演')
-  $('liveMeta').textContent=L('No recent batches available.','暂无近期批次。')
-  for(const k of ['latestValues','steps','capturePlot','recent'])$(k).innerHTML=''
-  $('accountBtn').disabled=true;return
- }
- const late=Date.now()>=cutAt
- $('liveTitle').textContent=late?L('Last hourly forecast','最近一小时预测'):L('The next hour','未来一小时')
- $('accountBtn').disabled=false
- const pool=curveNow?curveNow.n:n
- const overall=actionTitles.map((_,i)=>mean(batch.map(r=>probs(r)[i]).filter(Number.isFinite)))
+ paintClock()
+ $('accountBtn').disabled=!n
+ $('openCurve').hidden=!curveNow
+ const overall=actLabel.map((_,i)=>mean(batch.map(r=>probs(r)[i]).filter(Number.isFinite)))
  if(overall[nowAct]==null)nowAct=0
- $('liveMeta').textContent=(late?L('Last forecast','最近一批预测'):L('Issued','预测时间'))+' '+stamp(clockNow).slice(0,11)+' UTC · '+new Set(batch.map(r=>r.sym)).size+L(' markets',' 个市场')+' · '+n+L(' sampled positions',' 个持仓样本')
- $('latestValues').innerHTML=actionTitles.map((a,i)=>'<button '+(overall[i]==null?'disabled':'')+' aria-pressed="'+(nowAct===i)+'"><span>'+a+'</span><b>'+pct(overall[i],1)+'</b></button>').join('')
- Array.from($('latestValues').children).forEach((b,i)=>b.onclick=()=>{nowAct=i;renderLatest();$('latestValues').children[i].focus({preventScroll:true})})
- const a=actionTitles[nowAct]
- $('capturePlot').hidden=!curveNow
- if(curveNow){
-   const p=curveNow.totals.map((r,j)=>({d:clock(clockNow-(36-j)*300000),a:r[nowAct]/pool}))
-   p.push({d:clock(cutAt),p:curveNow.expected[nowAct]})
-   $('steps').innerHTML='<span>'+L('Matched '+pool+' · last hour','历史完整的 '+pool+' 个持仓 · 过去一小时')+'<b>'+pct(p[36].a)+'</b></span><span>'+L('Same '+pool+' · forecast','同一批 '+pool+' 个 · 预测')+'<b>'+pct(p[37].p)+'</b></span>'
-   lineview($('capturePlot'),p,{forward:true,title:a+' · '+L('Last three hours and one forecast','过去三小时及预测终点')})
- }else $('steps').textContent=L('No matched history for this batch.','本批暂无完整历史曲线。')
+ const a=actLabel[nowAct]
+ const entries=batch.filter(r=>Number.isFinite(probs(r)[nowAct])).length
+ $('accountBtn').textContent=n?entries+L(' sampled positions',' 个持仓样本')+' ↗':''
+ if(!$('latestValues').childElementCount){
+   $('latestValues').innerHTML=actLabel.map(a=>'<button><span>'+a+'</span><b></b></button>').join('')
+   Array.from($('latestValues').children).forEach((b,i)=>b.onclick=()=>{nowAct=i;renderLatest()})
+ }
+ Array.from($('latestValues').children).forEach((b,i)=>{
+    b.disabled=overall[i]==null
+    b.setAttribute('aria-pressed',nowAct===i)
+    b.lastChild.textContent=pct(overall[i])
+ })
  const q=settled.filter(r=>Number.isFinite(realized(r)[nowAct])&&Number.isFinite(probs(r)[nowAct])&&r.tau>=Date.now()-24*HH)
- $('recent').innerHTML='<div>'+L('Last 24h','近 24 小时')+' · '+a+'<small>'+fmt(q.length)+L(' settled observations',' 次已核对观测')+'</small></div>'+(q.length?'<div>'+L('Observed','实际')+' <b>'+pct(mean(q.map(r=>realized(r)[nowAct])))+'</b></div><div>BWM <b>'+pct(mean(q.map(r=>probs(r)[nowAct])))+'</b></div>':'')+'<a href="#ledger">'+L('All records','全部记录')+' ↘</a>'
+ const bar=(name,p)=>'<div class="measure"><span>'+name+'</span><i><i style="width:'+p*100+'%"></i></i><b>'+pct(p)+'</b></div>'
+ $('recent').innerHTML='<div class="scoretitle"><span>'+L(['Reductions','Additions','Exits','Re-entries'][nowAct]+' · Last 24h','近 24 小时 · '+a)+'</span><span>'+(q.length?fmt(q.length)+L(' verified',' 次已核对'):L('Awaiting outcomes','等待核对'))+'</span></div>'+(q.length?bar(L('Forecast','预测'),mean(q.map(r=>probs(r)[nowAct])))+bar(L('Actual','实际'),mean(q.map(r=>realized(r)[nowAct]))):'')
+ window.dispatchEvent(new Event('bwm-action'))
 }
 async function updateNow(){
  const now=Date.now()
  try{
    const days=await Promise.all([date(now),date(now-24*HH)].map(d=>loadDate(d)))
-   const all=days.flatMap(d=>d.holders).flatMap(b=>b.rows.filter(r=>!r.skip&&r.hour).map(r=>({...r,slot:b.slot,tau:b.tau,sym:b.sym}))).filter(r=>r.tau>=now-24*HH).sort((a,b)=>b.tau-a.tau)
+   const all=days.flatMap(d=>d.holders).flatMap(b=>b.rows.filter(r=>!r.skip&&r.hour).map(r=>({...r,slot:b.slot,tau:b.tau,sym:b.sym}))).filter(r=>r.tau>=now-24*HH&&r.tau<=now).sort((a,b)=>b.tau-a.tau)
    batch=all.filter(r=>r.slot===all[0]?.slot).sort((a,b)=>a.id.localeCompare(b.id))
-   settled=all.filter(r=>r.hourResult?.actual!=null&&!r.hourResult?.missing)
+   settled=all.filter(r=>r.tau+HH<=now&&r.hourResult?.actual!=null&&!r.hourResult?.missing)
    curveNow=days.flatMap(d=>d.curves||[]).find(v=>v.slot===batch[0]?.slot&&v.n>=5&&v.totals.length===37)
    clockNow=Math.max(0,...batch.map(r=>r.tau));cutAt=clockNow+HH
-   renderLatest();window.dispatchEvent(new Event("bwm-batch"))
- }catch(e){$('liveMeta').textContent=L('Refresh failed · last available batch','更新失败 · 显示上次数据')}
+   refreshFailed=false;renderLatest();window.dispatchEvent(new Event("bwm-batch"))
+ }catch(e){refreshFailed=true;renderLatest()}
 }
 $('rules').onclick=()=>modal(L('Definitions','统计口径'),L('<p>Each forecast starts with an open position. The curves compare the observed share taking an action within an hour with the average predicted probability. A position can take several actions.</p><p>Reduce includes a partial or full close, reversal or liquidation. Add increases exposure in the same direction. Close ends the original position, including a reversal. Reopen includes a reversal or a new position after going flat.</p><p>The 30-day replay uses hourly observations from September 18 to October 17, 2026 UTC. Positions may recur. The paper studies a separate set of 111 price moves. The three additional actions are experimental extensions to BWM.</p><p>Live hourly samples include up to two recent participants per market. The dashed line leads to one forecast. Markets are aligned by time relative to each snapshot. Times use the latest start in the batch. Trade counts come directly from the market feed.</p>','<p>从已有持仓出发，比较一小时内实际采取行动的持仓比例与 BWM 预测概率的平均值。同一持仓可以有多种行动。</p><p>减仓含部分或全部平仓、反手与强平。加仓指同向增加仓位。平仓含反手。重新开仓包括平仓后再入场与反手。</p><p>30 天回放取自 2026 年 9 月 18 日至 10 月 17 日 UTC 的逐小时样本，持仓会重复出现。论文另有 111 次异动实验。加仓、平仓、重新开仓是扩展实验。</p><p>实时版每市场每小时至多抽取两名近期参与者。虚线只连接一个预测终点。各市场按相对时间对齐，取本批最后起点标时。实时成交笔数来自市场行情。</p>'))
 replay()
 updateNow()
 setInterval(updateNow,60000)
 let priorWidth=0
-new ResizeObserver(()=>{let w=$('replayPlot').clientWidth;if(w!==priorWidth){priorWidth=w;replay();renderLatest()}}).observe($('replayPlot'))
+new ResizeObserver(()=>{let w=$('replayPlot').clientWidth;if(w!==priorWidth){priorWidth=w;if(w)replay()}}).observe($('replayPlot'))
 function tickFeed(){
  const n=$('ticks'),feed=new Map()
  let ws,retry=3000,backoff=0,ping
- n.innerHTML=symbols.map(s=>'<span>'+s+' <b id="pulse-'+s+'">—</b></span>').join('')
+ n.innerHTML=symbols.map(s=>'<button>'+s+' <b id="pulse-'+s+'">—</b></button>').join('')
+ Array.from(n.children).forEach((b,i)=>b.onclick=()=>$('beacons').children[i].click())
  function display(){
-   let seen=false
    const minute=Math.floor(Date.now()/60000)*60000
-   $('minute').textContent=clock(minute)
+
    for(const sym of symbols){
      const v=feed.get(sym),b=$('pulse-'+sym),fresh=v?.t===minute
-     if(fresh)seen=true
      const text=fresh?fmt(v.n):'—'
      if(b.textContent!==text){
        b.textContent=text
-       if(fresh&&b.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{background:'#bcff79'},{background:'transparent'}],{duration:860})
+       if(fresh&&b.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{background:'#574719'},{background:'transparent'}],{duration:860})
      }
    }
-   $('stream').hidden=!seen
+
    window.dispatchEvent(new CustomEvent('bwm-market',{detail:{minute,connected:ws?.readyState===1,counts:symbols.map(s=>feed.get(s)?.t===minute?feed.get(s).n:null)}}))
  }
  function connect(){
@@ -1596,38 +1831,49 @@ benchmarkTable()
 
 board(true)
 board(false)
+function setMenu(open){
+ $('extraLinks').hidden=!open
+ $('menuSwitch').setAttribute('aria-expanded',open)
+}
+$('menuSwitch').onclick=()=>setMenu($('extraLinks').hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('#menuSwitch'))setMenu(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#menuSwitch,#extraLinks'))setMenu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('extraLinks').hidden){setMenu(false);$('menuSwitch').focus()}
+})
 function jump(){
- const id=location.hash.slice(1)
- const item=document.getElementById(id)
+ const id=location.hash.slice(1),item=$(id)
+ const view=['lab','crowd','hedge','strategy','data'].includes(id)?'lab':
+     id==='trace'?'trace':id==='replay'?'portal':
+     id==='ledger'?'ledger':id==='work'||id==='research'||(item&&$('research').contains(item))?'work':'sky'
+ document.body.dataset.view=view
+ document.querySelector('.locale').href=document.querySelector('.locale').href.split('#')[0]+location.hash
+ for(const e of document.querySelectorAll('header nav a')){
+   if(e.hash==='#'+(view==='portal'?'replay':view))e.setAttribute('aria-current','page')
+   else e.removeAttribute('aria-current')
+ }
  if(item&&$('research').contains(item))$('research').open=true
  if(item?.classList.contains('study'))item.open=true
- if(['paper','behaviors','live','home','ledger','replay','research','work','lab','trace'].includes(id)){
-    const link=document.querySelector('.locale')
-    link.href=link.href.split('#')[0]+location.hash
-    requestAnimationFrame(()=>item.scrollIntoView({block:'start',behavior:'instant'}))
- }
  if(id==='method'&&!$('detail').open)$('guide').click()
+ if(view==='sky'&&$('sky').classList.contains('dive')&&id==='home')$('dive').click()
+ if(view==='portal')replay()
+ requestAnimationFrame(()=>{
+   if(['paper','behaviors'].includes(id))item.scrollIntoView({block:'start',behavior:'instant'})
+   else window.scrollTo({top:0,behavior:'instant'})
+ })
 }
 addEventListener('hashchange',jump)
-document.querySelectorAll('a[href="#paper"]').forEach(a=>a.addEventListener('click',()=>{$('paper').open=true}))
 jump()
 
 ;(()=>{
  const sky=$('sky'),globe=$('globe'),key=$('metric'),beam=$('marketBeam'),screen=$('cosmos')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- let paused=motion.matches,inside=false,current=0,elapsed=0,action=0,visible=true
+ let paused=motion.matches,inside=false,action=0,visible=true
  const cases=L(['Crowd risk','Hedge rehearsal','Strategy research','Crowd as data'],['群体风险','对冲演练','策略研究','群体数据'])
  const titles=L(['What if the crowd <br>heads for the exit?','How much exposure <br>would remain?','When would your <br>signal fire?','Take the crowd <br>with you.'],['如果人群<br>集中减仓？','对冲后，<br>还剩多少敞口？','信号会在<br>何时触发？','让群体行为<br>成为数据。'])
  const main=$('experiment'),topline=$('benchTop')
  let chosen=0,shown=false,fraction=50,threshold=4,mode=0
  $('caseNav').innerHTML=cases.map((name,i)=>'<button aria-pressed="false"><span>0'+(i+1)+'</span>'+name+'</button>').join('')
- $('dashes').innerHTML=cases.map(name=>'<button aria-label="'+name+'"><i></i></button>').join('')
- function rotate(j,animate){
-   current=j;elapsed=0
-   $('caseWord').textContent=L(['Explore crowd risk','Rehearse a hedge','Test a signal','Export crowd data'],['观察群体风险','预演对冲','测试策略信号','导出群体数据'])[j]
-   Array.from($('dashes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===j))
-   if(animate&&!paused&&$('caseWord').animate)$('caseWord').animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:480})
- }
  function gauge(name,label,f,ok=false){
    return '<div class="gauge'+(ok?' actual':'')+'"><div><span>'+name+'</span><b>'+label+'</b></div><i><em style="width:'+Math.min(100,f*100)+'%"></em></i></div>'
  }
@@ -1727,18 +1973,16 @@ jump()
    }
  }
  Array.from($('caseNav').children).forEach((b,i)=>b.onclick=()=>{if(!i)liveRisk=true;lab(i)})
- Array.from($('dashes').children).forEach((b,i)=>b.onclick=()=>rotate(i,true))
- $('runCase').onclick=()=>{liveRisk=true;shown=false;lab(0)}
- $('useCase').onclick=()=>{liveRisk=true;lab(current)}
- rotate(0,false);lab(0)
+ lab(0)
  const appLinks=['crowd','hedge','strategy','data']
  function applyLink(){
    const idx=appLinks.indexOf(location.hash.slice(1))
+   if(location.hash==="#lab"){liveRisk=true;shown=false;lab(0);return}
    if(idx<0)return
    liveRisk=true;lab(idx)
    const a=document.querySelector('.locale')
    a.href=a.href.split('#')[0]+location.hash
-   requestAnimationFrame(()=>$('lab').scrollIntoView({block:'start',behavior:'instant'}))
+
  }
  addEventListener('hashchange',applyLink)
  applyLink()
@@ -1766,13 +2010,13 @@ jump()
  }
  function market(sym){
    const group=batch.filter(r=>r.sym===sym)
-   const i=symbols.indexOf(sym)
-   const decision=q=>q?.missing?L('Unverified','未核实'):q?.actual==null?L('Pending','待核对'):q.actual?L('Reduced','已减仓'):L('No cut','未减仓')
-   const horizons=r=>'<div class="twoTimes">'+L('Reduce','减仓')+'　2m <b>'+pct(r.short?.[0])+'</b> '+decision(r.shortResult)+'　·　1h <b>'+pct(r.hour?.[0])+'</b> '+decision(r.hourResult)+'</div>'
-   const rows=group.map((r,idx)=>'<b>'+L('Position ','持仓 ')+(idx+1)+'</b>'+(chips(r)?' · '+chips(r):'')+horizons(r)+'<div class="spotRow">'+actionTitles.map((name,k)=>'<span>'+name+'<b>'+pct(probs(r)[k])+'</b></span>').join('')+'</div>').join('')
-   const intro=group.length?L('One-hour forecasts · ','一小时预测 · ')+stamp(Math.max(...group.map(r=>r.tau))).slice(0,11)+' UTC':L('No positions scored in the latest sample.','本批次暂无可评分持仓。')
-   const counts=freshFeed&&Number.isFinite(recentCounts[i])?'<p>'+clock(minute)+' UTC · '+recentCounts[i]+L(' market trades so far this minute',' 笔市场成交（本分钟截至打开时）')+'</p>':''
-   modal(sym+' · '+L('Hourly sample','每小时抽样'),'<div id="marketDetail"><p>'+intro+'</p>'+rows+counts+'<p>'+L('Each market averages up to two positions. Both horizons share one forecast time. Particles illustrate activity.','每个市场至多抽样两个持仓。两个期限从同一时刻起算。粒子仅示意市场活跃度。')+'</p><a href="#replay" id="seeMarket">'+L('Explore the 30-day replay','查看 30 天回放')+' →</a></div>')
+   const decision=q=>q?.missing?L('Unverified','未核实'):q?.actual==null?'':q.actual?L('Reduced','已减仓'):L('No cut','未减仓')
+   const subtitle=group.length?periodLabel(Math.max(...group.map(r=>r.tau))):L('No sample this hour','本小时无样本')
+   const line=(name,fn,highlight=false)=>'<div class="quoteLine'+(highlight?' picked':'')+'"><span>'+name+'</span>'+group.map(r=>'<span>'+fn(r)+'</span>').join('')+'</div>'
+   const rows=!group.length?'':'<div class="spot" style="--qty:'+group.length+'">'+line('1h',r=>L('Position ','持仓 ')+r.id.split('-').at(-1))+
+   actLabel.map((name,k)=>line(name,r=>pct(probs(r)[k])+(!r.hourResult?.missing&&realized(r)[k]!=null?'<small>'+L(realized(r)[k]?'Yes':'No',realized(r)[k]?'是':'否')+'</small>':''),k===action)).join('')+
+   line(L('Reduce · 2m','减仓 · 2 分钟'),r=>pct(r.short?.[0])+'<small>'+decision(r.shortResult)+'</small>')+'</div>'
+   modal(sym,'<div id="marketDetail"><div class="spotTime">'+subtitle+'</div>'+rows+'<a href="#replay" id="seeMarket">'+L('30-day replay','30 天回放')+' ↗</a></div>')
    $('seeMarket').onclick=()=>{asset=sym;replayAct=action;replay();$('detail').close()}
  }
  function paintProb(){
@@ -1783,9 +2027,9 @@ jump()
      node.tag.textContent=available?pct(mean(a)):''
      node.b.setAttribute('aria-label',node.b.textContent+' · '+actionTitles[action]+(a.length?'':L(' · no sample',' · 无样本')))
    }
-   const caption=L(['Reduction','Increase','Exit','Re-entry'],['减仓','加仓','平仓','重新开仓'])[action]
-   const count=batch.filter(r=>Number.isFinite(probs(r)[action])).length
-   key.textContent=available?L('1h '+caption+' · '+(Date.now()>=cutAt?'last ':'')+count+' sampled · ','1 小时'+caption+'率 · '+(Date.now()>=cutAt?'上批 ':'抽样 ')+count+' 个 · ')+clock(clockNow)+' UTC':L('7 markets · awaiting sample','7 个市场 · 等待抽样')
+   const caption=L(['Reduction','Increase','Exit','Re-entry'],['减仓','加仓','平仓','再入场'])[action]
+
+   key.textContent=available?L('1h · '+caption+' probability','一小时 · '+caption+'概率')+(inside?' · '+$('liveMeta').textContent:''):L('Awaiting sample','等待抽样')
    key.setAttribute('aria-label',key.textContent+L(' · Next action',' · 下一种行为'))
    for(const id of ['backAct','nextAct','metric'])$(id).disabled=!available
  }
@@ -1795,6 +2039,8 @@ jump()
    if(batch.length){nowAct=action;renderLatest()}
  }
  $('backAct').onclick=()=>move(-1);$('nextAct').onclick=key.onclick=()=>move(1)
+ addEventListener('bwm-clock',()=>{if(inside)paintProb()})
+ addEventListener('bwm-action',()=>{action=nowAct;paintProb()})
  addEventListener('bwm-batch',batchChanged)
  paintProb()
  function feedState(data){
@@ -1812,7 +2058,7 @@ jump()
    freshFeed=active.length>0
    minute=data.minute;recentCounts=counts
    beam.classList.toggle('on',freshFeed)
-   beam.href=freshFeed?'#stream':'#live'
+
    const label=freshFeed?L(fmt(total(active))+(total(active)===1?' trade':' trades')+' this min','本分钟 '+fmt(total(active))+' 笔'):connected?L('Awaiting trades','等待成交'):L('Feed offline','行情未连接')
    const t=label+'<span class="beamClock"> · '+clock(now)+' UTC</span>'
    if(beam.innerHTML!==t)beam.innerHTML=t
@@ -1852,6 +2098,7 @@ jump()
  const lines=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[5,6],[6,1],[6,3],[6,4]]
  let globeWidth=0,globeHeight=0,W=0,H=0,R=0,X=0,Y=0,dpr=1,small=false,theta=.35,pitch=.075,turn=.04,dip=.075,hoverX=0,hoverY=0,pX=0,pY=0,drag=null,zoom=0,ts=0,previous=0,raf=0,quality=1,slow=0
  function layout(){
+   if(!sky.clientWidth)return
    W=sky.clientWidth;H=sky.clientHeight;small=W<=760
    dpr=Math.min(2,devicePixelRatio||1,2500/W)
    screen.width=Math.round(W*dpr);screen.height=Math.round(H*dpr)
@@ -1875,9 +2122,6 @@ jump()
    if(!paused){
      ts+=dt*.001
      if(!drag)turn+=dt*.000068
-     if(!drag&&!inside&&!$('detail').open&&!$('useCase').matches(':hover,:focus-within')&&!$('dashes').matches(':hover,:focus-within')){
-       elapsed+=dt;if(elapsed>4800)rotate((current+1)%4,true)
-     }
    }
    theta+=(turn-theta)*min(1,k*2);pitch+=(dip-pitch)*min(1,k*2)
    const ca=cos(theta+pX*.14),sa=sin(theta+pX*.14),cb=cos(pitch+pY*.13),sb=sin(pitch+pY*.13)
@@ -1980,13 +2224,13 @@ jump()
  }
  function freeze(f){
    paused=f
-   const why=f?L('Play animation and rotate applications','播放动画与轮播'):L('Pause animation and applications','暂停动画与轮播')
+   const why=f?L('Play animation','播放动画'):L('Pause animation','暂停动画')
    $('freeze').setAttribute('aria-label',why);$('freeze').title=why
    $('freeze').innerHTML='<svg width="13" height="14" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="'+(f?'M2 1L13 8L2 15Z':'M2 1H5V15H2ZM9 1H12V15H9Z')+'"/></svg>'
    if(paused){stop();draw(0)}else wake()
  }
  function dive(on){
-   inside=on
+   inside=on;paintProb()
    $('dive').setAttribute('aria-expanded',inside)
    const label=inside?L('Return to overview','回到概览'):L('Explore the particle field','进入粒子世界')
    $('dive').setAttribute('aria-label',label);$('dive').title=label
@@ -2063,8 +2307,8 @@ jump()
      const s=symbols[i],elem=$('marketDetail')
      if(!elem)return
      const t=document.createElement('a');t.className='miniPath';t.href='#trace'
-     t.innerHTML='<strong>'+L('Follow two traders','看两名交易者的轨迹')+' ↘</strong>'+mini(s)+'<span>'+L('Historical pair · 2 min forecasts','历史对手 · 每 2 分钟预测')+'</span>'
-     t.onclick=()=>{choose(s);$('detail').close();requestAnimationFrame(()=>$('trace').scrollIntoView({block:'start'}))}
+     t.innerHTML='<strong>'+L('Replay matched trade','回放双方轨迹')+' ↘</strong>'+mini(s)+'<span>'+L('Historical · 2 min steps','历史成交 · 每两分钟')+'</span>'
+     t.onclick=()=>{choose(s);$('detail').close();}
      elem.insertBefore(t,$('seeMarket'))
    })
  })
@@ -2111,7 +2355,8 @@ jump()
      row.setAttribute('aria-pressed',watch===i)
    }
    $('playPath').textContent=timer?L('Pause','暂停'):step===7&&seen?L('Replay ↻','重新播放 ↻'):L('▶  Play','▶  播放')
-   $('stepPath').textContent=seen?step===7?L('Start over','从头开始'):L('Next 2 min →','下两分钟 →'):future
+   $('stepPath').hidden=seen&&step===7
+   $('stepPath').textContent=seen?L('Next 2 min →','下两分钟 →'):future
    $('pathTime').textContent=at(step)+' → '+at(step+1)+L(' min',' 分钟')+(step===2?L(' · Match',' · 双方成交'):'')
  }
  function halt(){clearInterval(timer);timer=0}
@@ -2133,7 +2378,6 @@ jump()
    paint()
  }
  $('stepPath').onclick=()=>{halt();advance()}
- $('resetPath').onclick=()=>go(0)
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){halt();paint()}})
  new IntersectionObserver(a=>{if(!a[0].isIntersecting&&timer){halt();paint()}}).observe($('trace'))
  new ResizeObserver(chart).observe(box)
