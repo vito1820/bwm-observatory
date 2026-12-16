@@ -4,6 +4,15 @@
 
 **Behavioral World Model** estimates how open positions change across seven Hyperliquid xyz markets. The dashboard averages individual probabilities to forecast group rates. It separates a 30-day historical replay, a live sample and an event study. The sample sizes and target populations differ.
 
+## [Scenario lab](https://vito1820.github.io/bwm-observatory/#lab)
+
+The interactive globe shows hourly probabilities averaged over up to two sampled positions per market. Select a market to inspect the sample. Light pulses follow changes in public one-minute trade counts. Particles and connecting lines are illustrative. They do not map individual accounts or counterparties. The site reads published forecasts and calculates scenarios locally in the browser.
+
+* [Crowd risk](https://vito1820.github.io/bwm-observatory/#crowd) computes the probability that at least a chosen number of positions shrink within an hour. It combines the latest sample’s individual probabilities using a Poisson-binomial distribution. Independence is an illustrative assumption. Correlated exits can change the tail substantially. With no recent batch, the lab opens on a historical event.
+* [Hedge rehearsal](https://vito1820.github.io/bwm-observatory/#hedge) starts with 100 units of equal-weight long exposure and applies a common fractional cut to predicted and observed participation in a historical event. The net gap is replay exposure minus the hypothetical hedge. It excludes additions, prices, heterogeneous position sizes and costs.
+* [Strategy research](https://vito1820.github.io/bwm-observatory/#strategy) counts hits, false alarms, misses and correct negatives for a chosen reduction-rate threshold across the same 111 known historical events. This exploratory replay measures behavior only. It provides no estimate of future trading returns.
+* [Crowd as data](https://vito1820.github.io/bwm-observatory/#data) exports one aggregate CSV row per event with its UTC forecast origin, market, position count, forecast and observed reduction rates, and observed count. The 111-event study and the daily replay below use different samples.
+
 ## Market replay
 
 [Daily aggregates](market.json) cover 350,036 hourly position observations from September 18 through October 17, 2026 UTC. These are repeated observations of existing positions. The retrospective cohort was previously studied. No live observations are included.
