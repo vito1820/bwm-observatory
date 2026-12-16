@@ -1,8 +1,8 @@
 # BWM Observatory
 
-[English](https://vito1820.github.io/bwm-observatory/) · [中文](https://vito1820.github.io/bwm-observatory/zh.html) · [Behavior explorer](https://vito1820.github.io/bwm-observatory/#behaviors) · [Live forecasts](https://vito1820.github.io/bwm-observatory/#live) · [Anonymous records](data/)
+[English](https://vito1820.github.io/bwm-observatory/) · [中文](https://vito1820.github.io/bwm-observatory/zh.html) · [Trading styles](https://vito1820.github.io/bwm-observatory/#behaviors) · [Live forecasts](https://vito1820.github.io/bwm-observatory/#live) · [Anonymous records](data/)
 
-**Will this holder reduce a position in the next hour?** We compare a full Behavioral World Model, a frequency baseline and a matched model trained without learned account state on the same observed positions in seven markets on Hyperliquid xyz. A reduction includes a partial close, full close, reversal or liquidation.
+**Who will reduce a position in the next hour?** The full Behavioral World Model scores individual positions in seven markets on Hyperliquid xyz. The live chart compares predictions to outcomes. Research exports retain historical frequency and a refit without learned account state as controls. A reduction includes a partial close, full close, reversal or liquidation.
 
 The replay examines 111 previously studied price moves. At each move we select the top fraction by predicted probability, rounding the number of positions up. This descriptive analysis pools repeated observations. The fraction of observed reductions captured by a group is recall. The reduction rate in that group is precision. Neither is a classification accuracy.
 
@@ -15,9 +15,21 @@ The initial December 16 records were transferred from the earlier hosted pilot. 
 Live data from [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint). Historical data derived from [Hydromancer Reservoir](https://docs.hydromancer.xyz/reservoir) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and transformed into aggregate research statistics. This is research on participant behavior. The outcome is a change in what an account holds.
 
 
+## Opening example
+
+[Market making](https://vito1820.github.io/bwm-observatory/#trend-maker) · [Systematic](https://vito1820.github.io/bwm-observatory/#trend-auto) · [Low turnover](https://vito1820.github.io/bwm-observatory/#trend-small) · [Aggregate data](loop.json)
+
+This is a separate historical illustration for NVDA on October 19, 2026. At 14:00 UTC, the frozen account model scored 280 distinct eligible holders. At 15:00, 277 of the original accounts still had scorable positions. For each forecast we used only prior trades, up to 2,000 fills per account across the seven markets in the preceding seven days. The oldest timestamp is dropped at the limit. Entry cost and funding were unavailable. A change in the forecast may reflect trades, the passage of time or a change in the eligible set. The price line is observed. Particle positions are illustrative.
+
+Group membership uses profiles from before October 1. The market-making and automation groups use the highest tenth on their respective scores among accounts with at least 100 historical fills. Low turnover uses 10–99 fills with scale and automation scores at or below the medians in that band. Groups can overlap. The total counts distinct accounts once. These trading patterns cannot establish a participant’s identity.
+
+Each row opens a chart. For the group as of forecast time, every five minutes we count how many of those accounts reduced at least once in the preceding hour. Each series has 49 observations from three hours before the forecast to one hour after it. Index 36 is the forecast time. The dashed segment joins that observation to one estimated endpoint. The 12 later observations only appear as outcomes. We sum individual probabilities for the expected count. At a 50% decision threshold the first hour has 49 hits, 8 false alarms and 13 misses. The second has 41 hits, 12 false alarms and 17 misses. Two hours of replay cannot establish prospective performance.
+
+Live records do not carry the historical profiles. The live chart plots each batch at its last scheduled outcome time, with no line across missing hourly batches. The cohort can change each hour. Unknown outcomes are excluded.
+
 ## Replay results and limitations
 
-On 127,574 position observations from 11,899 unique accounts, the top 10% per event contained 2,706 of 4,885 actual reductions. With rounding, 12,809 observations were selected. The selected group had a 21.13% reduction rate versus 3.83% overall. A position counts once per event even if it was reduced multiple times. The globe illustrates the 4,885 positive observations. Its coordinates do not encode identities.
+On 127,574 position observations from 11,899 unique accounts, the top 10% per event contained 2,706 of 4,885 actual reductions. With rounding, 12,809 observations were selected. The selected group had a 21.13% reduction rate versus 3.83% overall. A position counts once per event even if it was reduced multiple times.
 
 | Forecast | Individual Brier loss ↓ | Error in group rate, percentage points ↓ |
 |---|---:|---:|
@@ -38,13 +50,12 @@ We count each trade once in the two-sided breakdown. An active reversal is an op
 
 ## Verify the data
 
-Download unfiltered CSVs from the dashboard. The December 16 one-hour digest fixes the first GitHub-issued batch before maturity. The volume digest refers to the earlier pilot. The checks use Python 3.10 or later.
+Download unfiltered CSVs from the dashboard. The December 16 one-hour digest fixes the first GitHub-issued batch before maturity. The independent volume pilot and its digest are retained in the archive. The checks use Python 3.10 or later.
 
 ```sh
 python3 reproduce.py
 python3 holders.py bwm-paper-events.csv
 python3 holders.py bwm-hour-2026-12-16.csv --receipt first_github_hour.json
-python3 verify.py bwm-2026-12-16.csv --receipt launch_20261216.json
 ```
 
 The checks reproduce arithmetic from exported anonymous counts and scores. They cannot reconstruct private account-level trade histories or independently certify runner clocks.

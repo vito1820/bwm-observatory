@@ -32,3 +32,18 @@ neither = n - both - passive - active
 assert min(both, passive, active, neither) >= 0
 for name, number in zip(["both", "passive only", "active only", "neither"], [both, passive, active, neither]):
     print(f"{name}    {number:,} / {n:,}   {number/n:.2%}")
+
+example = json.loads((root / "loop.json").read_text())
+assert len(example["minuteChangeBp"]) == 61
+for hour, window in enumerate(example["windows"], 14):
+    whole = window["all"]
+    assert set(window) == {"all", "maker", "auto", "small"}
+    for group, row in window.items():
+        curve = row["observedRollingHour"]
+        assert len(curve) == 49 and all(0 <= n <= row["n"] for n in curve)
+        assert curve[-1] == row["observed"] and 0 <= row["expected"] <= row["n"]
+        assert row["n"] <= whole["n"]
+        print(f"{hour}:00 {group}   previous {curve[36]}   expected {row['expected']:.1f}"
+              f"   observed {curve[-1]} / {row['n']}")
+    assert 0 <= whole["hits"] <= min(whole["atLeastHalf"], whole["observed"])
+    assert whole["atLeastHalf"] + whole["observed"] - whole["hits"] <= whole["n"]
