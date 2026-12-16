@@ -13,6 +13,14 @@ The interactive globe shows hourly probabilities averaged over up to two sampled
 * [Strategy research](https://vito1820.github.io/bwm-observatory/#strategy) counts hits, false alarms, misses and correct negatives for a chosen reduction-rate threshold across the same 111 known historical events. This exploratory replay measures behavior only. It provides no estimate of future trading returns.
 * [Crowd as data](https://vito1820.github.io/bwm-observatory/#data) exports one aggregate CSV row per event with its UTC forecast origin, market, position count, forecast and observed reduction rates, and observed count. The 111-event study and the daily replay below use different samples.
 
+## [One trade, two paths](https://vito1820.github.io/bwm-observatory/#trace)
+
+Choose a market to replay two anonymous accounts that traded with one another. A provided liquidity and B took it in a verified match during the interval from 0 to +2 minutes. These are roles in a single fill. Each step estimates the probability of reducing an existing position in the next two minutes. A filled dot means a reduction occurred in that interval, including a close or reversal. Lines only connect the eight discrete estimates.
+
+Each forecast uses the frozen two-minute BWM head with a fresh prefix of that account’s history across the seven markets. The prefix ends strictly before the forecast time and covers up to seven days and 2,000 fills. The oldest timestamp is dropped at the cap. Entry cost and funding were unavailable. Each outcome uses all the account’s fills in that market during the following two minutes. The model never receives the counterparty identity. A change in probability after a match does not identify its cause.
+
+These are selected historical examples. For each market, we screened up to six candidate maker–taker pairs and kept the first with full coverage at eight successive forecast times. This selection uses coverage after the match, so these traces cannot measure predictive accuracy. The public data contain only rounded probabilities and coarse outcomes in relative time. Live identifiers last one batch. The two-minute and one-hour live forecasts share a starting time and remain separate from the rolling historical examples.
+
 ## Market replay
 
 [Daily aggregates](market.json) cover 350,036 hourly position observations from September 18 through October 17, 2026 UTC. These are repeated observations of existing positions. The retrospective cohort was previously studied. No live observations are included.
